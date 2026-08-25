@@ -19,41 +19,14 @@ const PORT = process.env.PORT || 5000;
 // Connect to MongoDB Atlas
 connectDB();
 
-// --- CORS CONFIGURATION ---
-// Parse whitelist from ALLOWED_ORIGINS, CLIENT_URL, or allow all in development / vercel
-const envOrigins = (process.env.ALLOWED_ORIGINS || process.env.CLIENT_URL || '')
-  .split(',')
-  .map(origin => origin.trim().replace(/\/$/, ''))
-  .filter(Boolean);
-
-const defaultDevOrigins = [
-  'http://localhost:5180',
-  'http://localhost:5173',
-  'http://localhost:3000',
-  'http://127.0.0.1:5180',
-  'http://127.0.0.1:5173'
-];
-
-const whitelist = [...new Set([...envOrigins, ...defaultDevOrigins])];
+// --- CORS CONFIGURATION (Reads from your ALLOWED_ORIGINS or CLIENT_URL env) ---
+const rawOrigins = process.env.ALLOWED_ORIGINS || process.env.CLIENT_URL || '*';
+const allowedOrigins = rawOrigins.includes(',')
+  ? rawOrigins.split(',').map(s => s.trim().replace(/\/$/, '')).filter(Boolean)
+  : (rawOrigins === '*' ? '*' : [rawOrigins.trim().replace(/\/$/, '')]);
 
 const corsOptions = {
-  origin: (origin, callback) => {
-    // Allow requests with no origin (e.g. mobile apps, curl, server-to-server, same-origin)
-    if (!origin) return callback(null, true);
-
-    const cleanOrigin = origin.replace(/\/$/, '');
-    const isExplicit = whitelist.includes(cleanOrigin) || whitelist.includes('*');
-    const isVercel = cleanOrigin.endsWith('.vercel.app');
-    const isLocal = cleanOrigin.includes('localhost') || cleanOrigin.includes('127.0.0.1');
-
-    if (isExplicit || isVercel || isLocal || process.env.NODE_ENV !== 'production') {
-      return callback(null, true);
-    }
-
-    // Pass false instead of throwing new Error so Express doesn't crash with 500
-    console.warn(`[CORS Blocked] Origin: ${origin}. Add to ALLOWED_ORIGINS in .env if legitimate.`);
-    return callback(null, false);
-  },
+  origin: allowedOrigins,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin']
@@ -103,23 +76,12 @@ app.get('/', (req, res) => {
   `);
 });
 
-// --- GLOBAL EXPRESS ERROR HANDLER (Clean JSON messages, no 500 HTML crashes) ---
+// Global Express Error Handler
 app.use((err, req, res, next) => {
   console.error('[Server Error Handler]', err.message);
-  
-  if (err.message && err.message.includes('CORS')) {
-    return res.status(403).json({
-      success: false,
-      error: 'CORS Access Denied: Origin not allowed by CORS policy',
-      requestOrigin: req.headers.origin || 'Unknown',
-      hint: 'Add your frontend domain to ALLOWED_ORIGINS in server/.env or Vercel Environment Variables.'
-    });
-  }
-
   return res.status(err.status || 500).json({
     success: false,
-    error: err.message || 'Internal Server Error',
-    path: req.path
+    error: err.message || 'Internal Server Error'
   });
 });
 
@@ -130,7 +92,6 @@ if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
     console.log(`[Server] Portfolio backend running on http://localhost:${PORT}`);
     console.log(`[CMS] Admin CMS Control Panel:  http://localhost:${PORT}/admin`);
     console.log(`[API] Public API Endpoint:      http://localhost:${PORT}/api/portfolio`);
-    console.log(`[CORS] Active Whitelist:       ${whitelist.join(', ')}`);
     console.log(`======================================================\n`);
   });
 }
