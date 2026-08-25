@@ -16,7 +16,7 @@ const PortfolioContext = createContext({
   isLive: false,
   loading: true,
   error: null,
-  retryFetch: () => {}
+  retryFetch: () => { }
 });
 
 export const PortfolioProvider = ({ children }) => {
@@ -39,7 +39,7 @@ export const PortfolioProvider = ({ children }) => {
       const res = await fetch(`${apiBase}/api/portfolio`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
-      
+
       if (json.success && json.data) {
         setData({
           profile: json.data.profile || mockProfile,

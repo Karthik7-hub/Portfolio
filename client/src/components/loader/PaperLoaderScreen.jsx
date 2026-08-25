@@ -36,7 +36,7 @@ export const PaperLoaderScreen = () => {
     if (rightPanelRef.current) rightPanelRef.current.style.clipPath = RIGHT_CLIP;
   }, []);
 
-  // Progress simulation while loading
+  // Progress simulation & fallback timeout while loading
   useEffect(() => {
     if (!loading) {
       setProgress(100);
@@ -50,18 +50,28 @@ export const PaperLoaderScreen = () => {
       });
     }, 180);
 
-    // If loading exceeds 4.5 seconds and not live, reveal the Dino Game
+    // If loading exceeds 3.5 seconds and still not connected, automatically open Dino Game
     const errorTimer = setTimeout(() => {
-      if (loading && !isLive) {
+      if (!isLive) {
         setShowErrorGame(true);
       }
-    }, 4000);
+    }, 3500);
 
     return () => {
       clearInterval(interval);
       clearTimeout(errorTimer);
     };
   }, [loading, isLive]);
+
+  // Automatically trigger Dino Game if connection fails / backend is offline
+  useEffect(() => {
+    if (!loading && !isLive && !isTornAway && !showErrorGame) {
+      const timer = setTimeout(() => {
+        setShowErrorGame(true);
+      }, 350);
+      return () => clearTimeout(timer);
+    }
+  }, [loading, isLive, isTornAway, showErrorGame]);
 
   // Execute Physical Paper Tear Transition
   const tearAndOpen = () => {
