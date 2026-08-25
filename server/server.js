@@ -20,7 +20,6 @@ const PORT = process.env.PORT || 5000;
 connectDB();
 
 // --- CORS MULTI-ORIGIN WHITELIST CONFIGURATION ---
-// Parse comma-separated list from ALLOWED_ORIGINS or CLIENT_URL in .env
 const envOrigins = (process.env.ALLOWED_ORIGINS || process.env.CLIENT_URL || '')
   .split(',')
   .map(origin => origin.trim())
@@ -38,7 +37,6 @@ const whitelist = [...new Set([...envOrigins, ...defaultDevOrigins])];
 
 const corsOptions = {
   origin: (origin, callback) => {
-    // Allow requests with no origin (e.g. same-origin, curl, server-to-server, mobile)
     if (!origin) return callback(null, true);
 
     const isExplicitlyAllowed = whitelist.includes(origin);
@@ -60,12 +58,18 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve static uploads
-const uploadsDir = path.resolve(__dirname, 'uploads');
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
+// Serve static uploads (Safely guarded for serverless / read-only environments like Vercel)
+try {
+  const uploadsDir = path.resolve(__dirname, 'uploads');
+  if (!fs.existsSync(uploadsDir) && !process.env.VERCEL && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    fs.mkdirSync(uploadsDir, { recursive: true });
+  }
+  if (fs.existsSync(uploadsDir)) {
+    app.use('/uploads', express.static(uploadsDir));
+  }
+} catch (err) {
+  // Read-only serverless filesystem safe fallback
 }
-app.use('/uploads', express.static(uploadsDir));
 
 // Serve Admin UI Static Assets
 const adminPublicDir = path.resolve(__dirname, 'public/admin');
@@ -94,11 +98,16 @@ app.get('/', (req, res) => {
   `);
 });
 
-app.listen(PORT, () => {
-  console.log(`\n======================================================`);
-  console.log(`[Server] Portfolio backend running on http://localhost:${PORT}`);
-  console.log(`[CMS] Admin CMS Control Panel:  http://localhost:${PORT}/admin`);
-  console.log(`[API] Public API Endpoint:      http://localhost:${PORT}/api/portfolio`);
-  console.log(`[CORS] Allowed Origins:        ${whitelist.join(', ')}`);
-  console.log(`======================================================\n`);
-});
+// Start listening if run directly (and export default for serverless platforms like Vercel)
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`\n======================================================`);
+    console.log(`[Server] Portfolio backend running on http://localhost:${PORT}`);
+    console.log(`[CMS] Admin CMS Control Panel:  http://localhost:${PORT}/admin`);
+    console.log(`[API] Public API Endpoint:      http://localhost:${PORT}/api/portfolio`);
+    console.log(`[CORS] Allowed Origins:        ${whitelist.join(', ')}`);
+    console.log(`======================================================\n`);
+  });
+}
+
+export default app;
