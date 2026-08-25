@@ -4,7 +4,7 @@ import { mockProfile } from '../data/profile';
 
 export const ContactScene = () => {
   const [copied, setCopied] = useState(false);
-  const email = mockProfile.contact.email || 'alex.mercer.eng@gmail.com';
+  const email = mockProfile.contact.email || 'vkarthik4321@gmail.com';
 
   const handleCopy = (e) => {
     e.preventDefault();
@@ -44,9 +44,9 @@ export const ContactScene = () => {
           <div className="desk-scrap-sheet scrap-one">
             <span className="scrap-tag">NOTES // LOG</span>
             <p className="scrap-text">
-              • CRDT convergence verified<br/>
-              • Paper shaders running at 60fps<br/>
-              • ship v3 archive
+              • Auction timers synced<br/>
+              • FAISS embeddings verified<br/>
+              • learn by building
             </p>
           </div>
 
@@ -55,7 +55,7 @@ export const ContactScene = () => {
               ========================================================= */}
           <div className="desk-scrap-sheet scrap-two">
             <span className="scrap-mono-code">SPECIMEN // 2026</span>
-            <span className="scrap-title">Alex Mercer Studio</span>
+            <span className="scrap-title">Vana Karthik</span>
           </div>
 
           {/* =========================================================
@@ -71,18 +71,18 @@ export const ContactScene = () => {
             
             {/* Note Header / Date */}
             <div className="note-top-header">
-              <span className="note-mono-stamp">SAN FRANCISCO // 2026</span>
+              <span className="note-mono-stamp">SRIKAKULAM // 2026</span>
               <span className="note-pin-mark">+</span>
             </div>
 
             {/* Main Headline (Refined Editorial Serif) */}
             <div className="note-content-body">
               <h2 className="note-main-heading">
-                Have something worth building?
+                {mockProfile.contact.heading}
               </h2>
 
               <p className="note-lead-prose">
-                I'm interested in difficult problems, unusual tactile interfaces, and distributed systems worth thinking deeply about.
+                {mockProfile.contact.subtext}
               </p>
             </div>
 
@@ -148,7 +148,7 @@ export const ContactScene = () => {
               </div>
 
               <span className="note-colophon-stamp">
-                Karthik · Alex Mercer — 2026
+                Vana Karthik — 2026
               </span>
             </div>
 

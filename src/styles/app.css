@@ -5,6 +5,140 @@
 @import './layout.css';
 
 /* =========================================================================
+   PHYSICAL PAPER TEAR — NAVIGATION TRANSITION
+   One full-viewport sheet of warm archival paper drops and tears open.
+   clip-path applied via JS (LEFT_CLIP / RIGHT_CLIP constants).
+   All GSAP-driven: no CSS transforms on base elements.
+   ========================================================================= */
+
+.nav-transition-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* ── PAPER BASE ─────────────────────────────────────────────────────────────
+   Both halves share this base. clip-path (set by JS) cuts each to its side.
+   Full viewport width so the clip-path percentages align perfectly.
+   ────────────────────────────────────────────────────────────────────────── */
+.nav-page-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+
+  /* Warm archival bone — same tonal family as --color-surface-bone (#f4f0e8)
+     but slightly deeper/warmer so the paper reads as physical weight */
+  background-color: #ede7d5;
+
+  /* Subtle tonal variation across the sheet surface — uneven paper density */
+  background-image:
+    /* Top-left warm highlight (paper lit from above) */
+    radial-gradient(ellipse 80% 60% at 20% 10%,
+      rgba(255, 252, 242, 0.35) 0%,
+      transparent 65%),
+    /* Centre shadow — paper bows slightly in the middle */
+    radial-gradient(ellipse 50% 70% at 52% 55%,
+      rgba(0, 0, 0, 0.04) 0%,
+      transparent 70%),
+    /* Bottom edge darkens — paper shadow as it arrives */
+    linear-gradient(to bottom,
+      rgba(255, 250, 240, 0.1) 0%,
+      rgba(235, 228, 210, 0.0) 40%,
+      rgba(200, 192, 175, 0.08) 100%);
+}
+
+/* ── LEFT PIECE ─────────────────────────────────────────────────────────────
+   drop-shadow simulates:
+     • torn edge thickness (rightward shadow along the irregular cut)
+     • overall falling paper shadow beneath the sheet
+   ────────────────────────────────────────────────────────────────────────── */
+.nav-page-left {
+  z-index: 1;
+  /* on top — hides the right panel's 0.5% overlap underneath */
+  filter: drop-shadow(0px 40px 80px rgba(0, 0, 0, 0.60));
+  transform-origin: left center;
+}
+
+.nav-page-right {
+  z-index: 0;
+  filter: drop-shadow(0px 40px 80px rgba(0, 0, 0, 0.55));
+  transform-origin: right center;
+}
+
+/* ── PAPER GRAIN ────────────────────────────────────────────────────────────
+   SVG fractal noise rendered as background-image.
+   Very low opacity — texture is felt, not seen.
+   ────────────────────────────────────────────────────────────────────────── */
+.nav-paper-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Fine grain noise — fractalNoise with high frequency for fine texture  */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.3'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23grain)' opacity='0.055'/%3E%3C/svg%3E");
+  background-size: 400px 400px;
+  background-repeat: repeat;
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+}
+
+/* ── PAPER FIBERS ───────────────────────────────────────────────────────────
+   Barely-visible directional lines simulating cellulose fiber direction.
+   Two crossing directions at very low contrast.
+   ────────────────────────────────────────────────────────────────────────── */
+.nav-paper-fibers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    /* Horizontal fibers — dominant paper grain direction */
+    repeating-linear-gradient(94deg,
+      transparent 0px,
+      transparent 14px,
+      rgba(155, 140, 115, 0.035) 14px,
+      rgba(155, 140, 115, 0.035) 15px),
+    /* Cross-fibers at slight angle */
+    repeating-linear-gradient(88deg,
+      transparent 0px,
+      transparent 28px,
+      rgba(140, 128, 106, 0.025) 28px,
+      rgba(140, 128, 106, 0.025) 29px);
+  opacity: 1;
+}
+
+/* ── PAPER SURFACE LIGHT ────────────────────────────────────────────────────
+   Subtle specular highlight suggesting the paper is a physical surface
+   reflecting light from above-left. Keeps it from looking flat.
+   ────────────────────────────────────────────────────────────────────────── */
+.nav-paper-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(148deg,
+      rgba(255, 255, 250, 0.18) 0%,
+      rgba(255, 253, 245, 0.08) 20%,
+      transparent 48%,
+      rgba(220, 210, 190, 0.05) 75%,
+      rgba(190, 180, 160, 0.08) 100%);
+}
+
+/* ── REDUCED MOTION ─────────────────────────────────────────────────────────
+   Skip all animation — instant cover and reveal.
+   ────────────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .nav-page-panel {
+    transition: none !important;
+  }
+}
+
+
+/* =========================================================================
    PINNED SCENE STAGE (SCENE 01: INTRO → SCENE 02: ABOUT TRANSFORMATION)
    ========================================================================= */
 .pinned-stage-viewport {
@@ -365,6 +499,10 @@
   gap: clamp(1.5rem, 3.5vw, 3rem);
   align-items: center;
   width: 100%;
+}
+
+.works-cinematic-grid.layout-inverted {
+  grid-template-columns: 1fr 1.12fr;
 }
 
 .works-artwork-frame {
@@ -757,10 +895,25 @@
   color: rgba(255, 255, 255, 0.15);
 }
 
-.desk-corner-mark.top-left { top: 4.5rem; left: var(--container-padding); }
-.desk-corner-mark.top-right { top: 4.5rem; right: var(--container-padding); }
-.desk-corner-mark.bottom-left { bottom: 2rem; left: var(--container-padding); }
-.desk-corner-mark.bottom-right { bottom: 2rem; right: var(--container-padding); }
+.desk-corner-mark.top-left {
+  top: 4.5rem;
+  left: var(--container-padding);
+}
+
+.desk-corner-mark.top-right {
+  top: 4.5rem;
+  right: var(--container-padding);
+}
+
+.desk-corner-mark.bottom-left {
+  bottom: 2rem;
+  left: var(--container-padding);
+}
+
+.desk-corner-mark.bottom-right {
+  bottom: 2rem;
+  right: var(--container-padding);
+}
 
 .desk-bg-watermark {
   position: absolute;
@@ -1033,9 +1186,9 @@
   transform-origin: bottom center;
   border-radius: 4px;
   box-shadow: 0 16px 35px rgba(0, 0, 0, 0.65), 0 2px 6px rgba(0, 0, 0, 0.4);
-  transition: width 0.75s cubic-bezier(0.16, 1, 0.3, 1), 
-              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), 
-              box-shadow 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: width 2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 2s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
   perspective: 1200px;
 }
@@ -1074,7 +1227,7 @@
   text-align: center;
   box-sizing: border-box;
   position: relative;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.5s ease;
 }
 
 .spine-rib-band {
@@ -1446,10 +1599,10 @@
   border-radius: 6px;
   cursor: pointer;
   align-items: center;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
-              border-color 0.2s ease, 
-              background-color 0.2s ease, 
-              box-shadow 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.25s ease;
   user-select: none;
 }
 
@@ -1597,7 +1750,7 @@
   height: 100dvh;
   overflow: hidden;
   background-color: #0a0a0d;
-  background-image: 
+  background-image:
     /* Warm overhead studio lamp cone */
     radial-gradient(ellipse 75% 65% at 50% 40%, rgba(242, 226, 198, 0.075) 0%, rgba(20, 20, 26, 0.35) 50%, rgba(8, 8, 10, 0.98) 100%),
     /* Faint linear desk grain / tactile board ridges */
@@ -1653,10 +1806,25 @@
   z-index: 1;
 }
 
-.desk-surface-mark.top-left { top: 1.5rem; left: 1rem; }
-.desk-surface-mark.top-right { top: 1.5rem; right: 1rem; }
-.desk-surface-mark.bottom-left { bottom: 1.5rem; left: 1rem; }
-.desk-surface-mark.bottom-right { bottom: 1.5rem; right: 1rem; }
+.desk-surface-mark.top-left {
+  top: 1.5rem;
+  left: 1rem;
+}
+
+.desk-surface-mark.top-right {
+  top: 1.5rem;
+  right: 1rem;
+}
+
+.desk-surface-mark.bottom-left {
+  bottom: 1.5rem;
+  left: 1rem;
+}
+
+.desk-surface-mark.bottom-right {
+  bottom: 1.5rem;
+  right: 1rem;
+}
 
 /* Secondary Paper Scraps (Casual Working Notes on the Desk) */
 .desk-scrap-sheet {
@@ -1735,7 +1903,7 @@
   border-radius: 4px;
   clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
   border: 1px solid #ded4be;
-  box-shadow: 
+  box-shadow:
     0 2px 6px rgba(0, 0, 0, 0.15),
     0 14px 32px rgba(0, 0, 0, 0.5),
     0 38px 85px rgba(0, 0, 0, 0.9),
@@ -1745,11 +1913,11 @@
   flex-direction: column;
   gap: 1.25rem;
   transform: rotate(-1.8deg);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), 
-              box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
   z-index: 10;
-  background-image: 
+  background-image:
     /* Paper crease facets (crumpled light & shadow) */
     linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, transparent 35%, rgba(0, 0, 0, 0.035) 46%, rgba(0, 0, 0, 0.06) 49%, rgba(255, 255, 255, 0.35) 53%, transparent 72%),
     linear-gradient(225deg, rgba(255, 255, 255, 0.35) 0%, transparent 42%, rgba(0, 0, 0, 0.035) 52%, rgba(255, 255, 255, 0.25) 56%, transparent 100%),
@@ -1760,7 +1928,7 @@
 
 .desk-main-paper:hover {
   transform: rotate(-0.5deg) translateY(-6px);
-  box-shadow: 
+  box-shadow:
     0 4px 10px rgba(0, 0, 0, 0.2),
     0 18px 40px rgba(0, 0, 0, 0.6),
     0 48px 105px rgba(0, 0, 0, 0.95),
@@ -2080,7 +2248,7 @@
   color: #111113;
   border: 1px solid #ded3bd;
   border-radius: 4px;
-  box-shadow: 
+  box-shadow:
     0 4px 10px rgba(0, 0, 0, 0.25),
     0 18px 45px rgba(0, 0, 0, 0.75);
   padding: 0.95rem 1.15rem;
@@ -2093,7 +2261,7 @@
   box-sizing: border-box;
   user-select: none;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
-  background-image: 
+  background-image:
     linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, transparent 50%, rgba(0, 0, 0, 0.03) 100%),
     radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
   background-size: 100% 100%, 8px 8px;
@@ -2101,7 +2269,7 @@
 
 .desk-paper-calling-slip:hover {
   transform: rotate(1deg) translateY(-4px);
-  box-shadow: 
+  box-shadow:
     0 6px 14px rgba(0, 0, 0, 0.3),
     0 24px 60px rgba(0, 0, 0, 0.85);
 }

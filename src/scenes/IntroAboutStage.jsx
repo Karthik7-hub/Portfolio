@@ -12,6 +12,7 @@ export const IntroAboutStage = () => {
   const headlineLine1Ref = useRef(null);
   const headlineLine2Ref = useRef(null);
   const headlineLine3Ref = useRef(null);
+  const headlineLine4Ref = useRef(null);
   const introSubtextRef = useRef(null);
   const introPhotoRef = useRef(null);
   const introGlassBadgeRef = useRef(null);
@@ -64,10 +65,19 @@ export const IntroAboutStage = () => {
           opacity: 0,
           ease: 'power1.inOut',
         },
-        0.08
+        0.07
       )
       .to(
         headlineLine3Ref.current,
+        {
+          x: '-80vw',
+          opacity: 0,
+          ease: 'power1.inOut',
+        },
+        0.09
+      )
+      .to(
+        headlineLine4Ref.current,
         {
           x: '-75vw',
           opacity: 0,
@@ -179,7 +189,10 @@ export const IntroAboutStage = () => {
               <span ref={headlineLine2Ref} className="hero-title-line" style={{ color: 'var(--color-text-secondary)' }}>
                 {hero.statementMid}
               </span>
-              <span ref={headlineLine3Ref} className="hero-title-line">
+              <span ref={headlineLine3Ref} className="hero-title-line" style={{ color: 'var(--color-text-secondary)' }}>
+                {hero.statementAlt}
+              </span>
+              <span ref={headlineLine4Ref} className="hero-title-line">
                 {hero.statementBot}
               </span>
             </h1>
@@ -212,7 +225,7 @@ export const IntroAboutStage = () => {
               <GlassLens className="intro-glass-badge-inner">
                 <span className="index-label">01 / ARCHIVE</span>
                 <p className="body-regular" style={{ marginTop: '0.35rem', fontSize: '0.85rem' }}>
-                  {mockProfile.location}
+                  NIT Raipur Undergraduate
                 </p>
               </GlassLens>
             </div>
@@ -249,7 +262,7 @@ export const IntroAboutStage = () => {
             {/* Left Column of About Paper */}
             <div ref={aboutHeadingRef} className="about-manifesto-column">
               <h2 className="section-hero-title" style={{ color: '#111113' }}>
-                Form, Precision & Physical Interaction.
+                {about.heading}
               </h2>
               
               <p className="editorial-lead" style={{ color: '#2a2a30', marginTop: '1rem' }}>

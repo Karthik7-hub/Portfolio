@@ -19,7 +19,7 @@ export const AboutScene = () => {
           {/* Left Column: Editorial Lead */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
             <h2 className="section-hero-title">
-              Form, Precision & Interaction.
+              {about.heading}
             </h2>
             <p className="editorial-lead">
               "{about.lead}"

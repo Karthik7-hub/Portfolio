@@ -18,6 +18,7 @@ export const IntroScene = () => {
           <h1 className="hero-title">
             <span>{hero.statementTop}</span><br />
             <span style={{ color: 'var(--color-text-secondary)' }}>{hero.statementMid}</span><br />
+            <span style={{ color: 'var(--color-text-secondary)' }}>{hero.statementAlt}</span><br />
             <span>{hero.statementBot}</span>
           </h1>
 
@@ -45,7 +46,7 @@ export const IntroScene = () => {
           <GlassLens className="intro-glass-badge">
             <span className="index-label">01 / ARCHIVE</span>
             <p className="body-regular" style={{ marginTop: '0.4rem', fontSize: '0.85rem' }}>
-              {mockProfile.location}
+              NIT Raipur Undergraduate
             </p>
           </GlassLens>
         </div>

@@ -1,54 +1,55 @@
 /**
- * Writing, Essays & Technical Notes Data
+ * Writing & Technical Notes Data — Vana Karthik
+ * Grounded technical field notes, reflections, and upcoming essays.
  */
 export const mockWriting = {
   sectionTitle: "Writing & Thoughts",
   index: "07",
-  lead: "Essays, architectural retrospectives, and field notes on interaction design and systems engineering.",
+  lead: "Field notes, architectural retrospectives, and lessons learned from building software and solving problems.",
   articles: [
     {
       id: "note-01",
       number: "01",
-      title: "On the Physicality of Digital Materials",
-      publication: "Design & Computation Journal",
-      date: "February 2026",
-      readTime: "6 min read",
-      excerpt: "Why digital software feels lifeless when every animation is reduced to a uniform fade-upward, and how physical metaphors of paper, light, and mass restore tactile satisfaction.",
-      topics: ["Interaction Design", "Materiality", "CSS Physics"],
-      url: "https://example.com/writing/physicality-of-materials"
+      title: "Building Real-Time Bidding Systems with Socket.IO",
+      publication: "Engineering Notes",
+      date: "Upcoming",
+      readTime: "5 min read",
+      excerpt: "Handling synchronized auction timers, managing in-memory state rollbacks, and avoiding write locks during high-traffic live bidding sessions.",
+      topics: ["WebSockets", "Socket.IO", "Real-Time", "Node.js"],
+      url: "https://github.com/Karthik7-hub/AUCTIONSYSTEM"
     },
     {
       id: "note-02",
       number: "02",
-      title: "Architecting Sub-15ms Real-Time Collaboration",
-      publication: "Systems Engineering Review",
-      date: "November 2025",
-      readTime: "11 min read",
-      excerpt: "A deep technical dissection of managing high-concurrency document edits using CRDTs, optimistic delta compression, and WebAssembly workers.",
-      topics: ["Distributed Systems", "CRDTs", "WASM", "WebRTC"],
-      url: "https://example.com/writing/sub-15ms-collaboration"
+      title: "Syncing MongoDB Change Streams with FAISS Vector Indexes",
+      publication: "Architecture Notes",
+      date: "Upcoming",
+      readTime: "6 min read",
+      excerpt: "How to build an event-driven synchronization bridge that reflects database document updates in semantic vector search indexes in near real-time.",
+      topics: ["FAISS", "Vector Search", "MongoDB", "FastAPI"],
+      url: "https://github.com/Karthik7-hub/ANAND_UTSAV"
     },
     {
       id: "note-03",
       number: "03",
-      title: "Fluid Typography Curves in Modern Browser Layouts",
-      publication: "Frontend Architecture Notes",
-      date: "July 2025",
-      readTime: "5 min read",
-      excerpt: "Moving beyond rigid breakpoints: utilizing viewport clamp functions and geometric progressions to build editorial layouts that scale continuously.",
-      topics: ["Typography", "CSS Architecture", "Responsive Design"],
-      url: "https://example.com/writing/fluid-typography-curves"
+      title: "Lessons from Building an AI Exam Evaluation Pipeline",
+      publication: "AI & Systems",
+      date: "Upcoming",
+      readTime: "7 min read",
+      excerpt: "Designing multi-agent evaluation workflows with LangGraph and Pinecone RAG to score handwritten scripts with consistent rubric alignment.",
+      topics: ["LangGraph", "RAG", "Pinecone", "AI Agents"],
+      url: "https://github.com/aissaes/AISS_AES"
     },
     {
       id: "note-04",
       number: "04",
-      title: "What I Learned from a Failed State Sync Pipeline",
-      publication: "Post-Mortem & Architecture",
-      date: "March 2025",
-      readTime: "8 min read",
-      excerpt: "An honest exploration of race conditions, clock skew, and boundary failures in our initial peer-to-peer state propagation prototype.",
-      topics: ["Retrospective", "Distributed State", "Debugging"],
-      url: "https://example.com/writing/failed-state-sync"
+      title: "What 350+ Algorithmic Problems Taught Me About Clean Code",
+      publication: "Reflections",
+      date: "Upcoming",
+      readTime: "4 min read",
+      excerpt: "Why competitive programming isn't just about speed—it's about building intuition for edge cases, memory limits, and simple abstractions.",
+      topics: ["C++", "Competitive Programming", "DSA", "Problem Solving"],
+      url: "https://github.com/Karthik7-hub"
     }
   ]
 };

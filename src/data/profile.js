@@ -1,49 +1,49 @@
 /**
- * Profile and Personal Identity Data
- * Edit this file to replace mock personal data with your real information.
+ * Profile and Personal Identity Data — Vana Karthik
  */
 export const mockProfile = {
-  name: "Alex Mercer",
-  title: "Software Designer & Systems Engineer",
-  location: "San Francisco, California",
-  availability: "Available for select collaborations (Q3 2026)",
+  name: "Vana Karthik",
+  title: "Computer Science Undergraduate · Full-Stack Developer",
+  location: "Srikakulam, Andhra Pradesh, India",
+  availability: "Open for internships / opportunities",
   
   hero: {
     tagline: "Personal Monograph & Selected Works",
-    statementTop: "BUILDING SOFTWARE",
-    statementMid: "THAT FEELS PHYSICAL,",
-    statementBot: "REACTIVE & ALIVE.",
-    subtext: "Exploring the boundary between distributed systems architecture, tactile graphic interfaces, and high-frame-rate interaction design.",
+    statementTop: "BUILD SOMETHING",
+    statementMid: "THEN LEARN",
+    statementAlt: "FOR IT",
+    statementBot: "FROM IT",
+    subtext: "Computer Science undergraduate building software, experimenting with real-time systems, and learning from every project.",
     portrait: {
-      url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80",
-      alt: "Monochrome portrait study",
-      caption: "Alex Mercer — San Francisco Studio"
+      url: "/karthik_portrait.jpg",
+      alt: "Portrait of Vana Karthik",
+      caption: "Vana Karthik — Srikakulam / NIT Raipur"
     }
   },
 
   about: {
     index: "02",
     sectionTitle: "About & Perspective",
-    lead: "I work at the intersection of systems engineering, interactive typography, and tactile digital surfaces.",
+    heading: "Build. Learn. Repeat.",
+    lead: "I like building things, figuring out how they work, and making things easier for people.",
     paragraphs: [
-      "Rather than treating software as a static sequence of flat cards, I explore how computation can feel like a responsive physical environment—where materials have weight, layers interact with optical depth, and transitions feel choreographed rather than automated.",
-      "My work spans real-time distributed collaboration protocols, GPU-accelerated canvas interfaces, and high-precision frontend architecture crafted with deliberate restraint."
+      "Rather than just reading theory, I learn by building software from scratch. When something breaks or a bug shows up, I get curious about why it happened. Most of the time, fixing the problem teaches me something new."
     ],
     tenets: [
       {
         number: "01",
-        title: "Materiality",
-        description: "Surfaces, paper layers, and translucent planes should move with physical logic and intentional inertia."
+        title: "Learn from building",
+        description: "I understand things better when I build them. I learn by trying things, running into problems, and figuring out how to fix them."
       },
       {
         number: "02",
-        title: "Sub-16ms Fidelity",
-        description: "Interaction without perceived latency transforms software from a tool into an extension of thought."
+        title: "Build for real users",
+        description: "Software feels good when someone actually uses what I built and likes it. Their feedback gives me something new to learn and improve."
       },
       {
         number: "03",
-        title: "Editorial Restraint",
-        description: "Generous whitespace, architectural typography, and rigorous layout hierarchy over decorative noise."
+        title: "Make things easier",
+        description: "I like finding problems that make things harder than they need to be, then building something that makes them simpler."
       }
     ]
   },
@@ -51,14 +51,12 @@ export const mockProfile = {
   contact: {
     index: "08",
     sectionTitle: "Contact",
-    heading: "Let's build something exceptional together.",
-    subtext: "Whether you are looking to architect a new high-performance system, design a tactile product, or explore experimental interfaces—I'd love to talk.",
-    email: "alex.mercer@example.com",
+    heading: "Have a problem? Give me one.",
+    subtext: "Whether you have an interesting challenge to solve, want to collaborate on a project, or just want to say hi—drop me an email.",
+    email: "vkarthik4321@gmail.com",
     socials: [
-      { label: "GitHub", handle: "@alexmercer", url: "https://github.com" },
-      { label: "LinkedIn", handle: "in/alexmercer", url: "https://linkedin.com" },
-      { label: "Twitter / X", handle: "@alexmercer_dev", url: "https://twitter.com" },
-      { label: "ReadCV", handle: "read.cv/alexmercer", url: "https://read.cv" }
+      { label: "GitHub", handle: "Karthik7-hub", url: "https://github.com/Karthik7-hub" },
+      { label: "LinkedIn", handle: "in/vana-karthik", url: "https://www.linkedin.com/in/vana-karthik-36aa25290" }
     ],
     colophon: "Designed as an editorial monograph. Crafted with React, GSAP, and Custom CSS."
   }

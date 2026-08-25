@@ -1,49 +1,49 @@
 /**
- * Career Milestones & Experience Data
+ * Career Milestones, Leadership & Academic Chronology — Vana Karthik
  */
 export const mockExperience = {
   sectionTitle: "Experience",
   index: "04",
-  lead: "A chronological record of engineering teams, research fellowships, and core system initiatives.",
+  lead: "A chronological record of campus leadership, competitive problem solving, and engineering education.",
   roles: [
     {
-      period: "2026 — Present",
+      period: "2026",
       year: "2026",
-      role: "Software Engineering Intern",
-      company: "Studio Obsidian",
-      location: "San Francisco / Hybrid",
-      description: "Developing next-generation real-time multi-user canvas tooling, WebRTC streaming pipelines, and GPU layout shaders.",
+      role: "Core Coordinator — Eclectika",
+      company: "Sanskriti Club, NIT Raipur",
+      location: "Raipur, Chhattisgarh",
+      description: "Directed a 25-member coordinator team managing operations, security logistics, and resource allocation across 5 sub-committees for NIT Raipur's annual cultural festival serving 1,000+ attendees.",
       highlights: [
-        "Reduced canvas serialization latency by 42% via custom binary buffer encoders.",
-        "Engineered smooth 60fps timeline playback scrubbing across complex multi-track vector documents."
+        "Supervised 25 coordinators and 5 sub-committees to execute festival operations smoothly.",
+        "Managed on-ground logistics, venue coordination, and attendee safety for 1,000+ visitors."
       ],
-      tech: ["React", "TypeScript", "WebRTC", "Canvas", "Rust"]
-    },
-    {
-      period: "2025 — 2026",
-      year: "2025",
-      role: "Frontend Research Fellow",
-      company: "Computational Media Lab",
-      location: "Academic Research",
-      description: "Researched tactile human-computer interactions and physical metaphors in digital user interfaces.",
-      highlights: [
-        "Published findings on user perception of latency in spatial drag-and-drop interfaces.",
-        "Authored interactive benchmark tools evaluating CSS transform performance under heavy DOM pressure."
-      ],
-      tech: ["WebGL", "GSAP", "Performance Profiling", "Web Audio"]
+      tech: ["Team Leadership", "Operations", "Resource Allocation", "Event Logistics"]
     },
     {
       period: "2024 — 2025",
-      year: "2024",
-      role: "Interface Developer",
-      company: "Open Source Collective",
-      location: "Remote",
-      description: "Maintained core accessible UI primitives, fluid typography algorithms, and lightweight animation utilities.",
+      year: "2025",
+      role: "Competitive Problem Solving",
+      company: "LeetCode · CodeChef · Codeforces",
+      location: "Online Contests",
+      description: "Solved 350+ algorithmic challenges across platforms; achieved 3-Star status on CodeChef with a peak rating of 1628 through timed contests.",
       highlights: [
-        "Contributed to widely used accessible headless component libraries.",
-        "Designed deterministic keyboard navigation and screen-reader focus choreography."
+        "Solved 350+ data structures and algorithmic challenges.",
+        "Achieved 1628 peak rating (3-Star) on CodeChef in timed competitive programming contests."
       ],
-      tech: ["JavaScript", "Modern CSS", "A11y Standards", "Jest"]
+      tech: ["C++", "Data Structures", "Algorithms", "Optimization"]
+    },
+    {
+      period: "2023 — 2027",
+      year: "2024",
+      role: "B.Tech in Computer Science and Engineering",
+      company: "National Institute of Technology Raipur",
+      location: "Raipur, Chhattisgarh",
+      description: "Pursuing Bachelor of Technology in Computer Science & Engineering (CGPA: 7.84 / 10), building a deep foundation in core computer science, systems, and full-stack development.",
+      highlights: [
+        "Current CGPA: 7.84 / 10.0.",
+        "Core Coursework: Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks."
+      ],
+      tech: ["C++", "Python", "SQL", "DBMS", "Operating Systems", "Computer Networks"]
     }
   ]
 };
