@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Syne:wght@800;900&amp;display=swap');
+      .monogram-text {
+        font-family: 'Syne', 'Plus Jakarta Sans', -apple-system, system-ui, sans-serif;
+        font-weight: 900;
+        font-size: 245px;
+        letter-spacing: -0.06em;
+        fill: #ede7d5;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+    </style>
+  </defs>
+
+  <!-- Solid Obsidian Black Circular Disc -->
+  <circle cx="256" cy="256" r="256" fill="#1c1b18" />
+
+  <!-- Geometric VK Monograph Inscription -->
+  <text x="256" y="278" class="monogram-text">VK</text>
+</svg>
