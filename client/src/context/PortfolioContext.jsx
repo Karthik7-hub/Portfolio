@@ -35,7 +35,8 @@ export const PortfolioProvider = ({ children }) => {
   const fetchLivePortfolio = useCallback(async () => {
     setData((prev) => ({ ...prev, loading: true, error: null }));
     try {
-      const res = await fetch('http://localhost:5000/api/portfolio');
+      const apiBase = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000').replace(/\/$/, '');
+      const res = await fetch(`${apiBase}/api/portfolio`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       
