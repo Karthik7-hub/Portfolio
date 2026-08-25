@@ -19,8 +19,44 @@ const PORT = process.env.PORT || 5000;
 // Connect to MongoDB Atlas
 connectDB();
 
-// Middleware
-app.use(cors());
+// --- CORS MULTI-ORIGIN WHITELIST CONFIGURATION ---
+// Parse comma-separated list from ALLOWED_ORIGINS or CLIENT_URL in .env
+const envOrigins = (process.env.ALLOWED_ORIGINS || process.env.CLIENT_URL || '')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean);
+
+const defaultDevOrigins = [
+  'http://localhost:5180',
+  'http://localhost:5173',
+  'http://localhost:3000',
+  'http://127.0.0.1:5180',
+  'http://127.0.0.1:5173'
+];
+
+const whitelist = [...new Set([...envOrigins, ...defaultDevOrigins])];
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow requests with no origin (e.g. same-origin, curl, server-to-server, mobile)
+    if (!origin) return callback(null, true);
+
+    const isExplicitlyAllowed = whitelist.includes(origin);
+    const isVercelPreview = origin.endsWith('.vercel.app');
+
+    if (isExplicitlyAllowed || isVercelPreview || whitelist.includes('*')) {
+      return callback(null, true);
+    }
+
+    console.warn(`[CORS Notice] Blocked request from origin: ${origin}`);
+    return callback(new Error(`CORS blocked request from origin: ${origin}`));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -47,12 +83,12 @@ app.get(['/admin', '/admin/*'], (req, res) => {
 // Root welcome/health route
 app.get('/', (req, res) => {
   res.send(`
-    <div style="font-family: 'Inter', system-ui, sans-serif; background: #ede7d5; color: #111114; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+    <div style="font-family: 'Inter', system-ui, sans-serif; background: #ede7d5; color: #1c1b18; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
       <h1 style="font-size: 2rem; margin-bottom: 0.5rem; letter-spacing: -0.02em;">Archival Portfolio Studio API</h1>
-      <p style="color: #5e5c54; margin-bottom: 1.5rem;">Status: <span style="color: #2e7d32; font-weight: bold;">Connected to MongoDB Atlas</span></p>
+      <p style="color: #524f46; margin-bottom: 1.5rem;">Status: <span style="color: #2e7d32; font-weight: bold;">Connected to MongoDB Atlas</span></p>
       <div style="display: flex; gap: 1rem;">
-        <a href="/admin" style="background: #111114; color: #ede7d5; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 600;">Open Admin CMS Panel</a>
-        <a href="/api/portfolio" style="background: rgba(17,17,20,0.08); color: #111114; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 600; border: 1px solid rgba(17,17,20,0.15);">View JSON API</a>
+        <a href="/admin" style="background: #1c1b18; color: #ede7d5; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 600;">Open Admin CMS Panel</a>
+        <a href="/api/portfolio" style="background: rgba(28,27,24,0.08); color: #1c1b18; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 600; border: 1px solid rgba(28,27,24,0.15);">View JSON API</a>
       </div>
     </div>
   `);
@@ -63,5 +99,6 @@ app.listen(PORT, () => {
   console.log(`[Server] Portfolio backend running on http://localhost:${PORT}`);
   console.log(`[CMS] Admin CMS Control Panel:  http://localhost:${PORT}/admin`);
   console.log(`[API] Public API Endpoint:      http://localhost:${PORT}/api/portfolio`);
+  console.log(`[CORS] Allowed Origins:        ${whitelist.join(', ')}`);
   console.log(`======================================================\n`);
 });
