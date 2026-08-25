@@ -1,0 +1,132 @@
+/**
+ * Skill Specimens Dataset — Tactile Paper Pieces on an Editorial Desk
+ * Perfectly spaced constellation with generous downward clearance for all cards
+ */
+export const mockSkillSpecimens = [
+  {
+    id: "specimen-react",
+    name: "React & Next.js",
+    category: "FRONTEND FRAMEWORK",
+    tag: "SPECIMEN // 01",
+    variant: "bone",
+    rotation: -3,
+    top: "4%",
+    left: "8%",
+    width: "210px",
+    annotation: "Concurrent UI & Server Streaming",
+    summary: "Component composition, selective hydration, concurrent rendering, and frame-rate profiling.",
+    projects: "Aether Engine · Studio Obsidian · Portfolio"
+  },
+  {
+    id: "specimen-ts",
+    name: "TypeScript",
+    category: "CORE LANGUAGE",
+    tag: "SPECIMEN // 02",
+    variant: "charcoal",
+    rotation: 4,
+    top: "3%",
+    left: "40%",
+    width: "195px",
+    annotation: "Strict AST & Static Typing",
+    summary: "Strict type systems, compiler transformations, and type-level programming for distributed schemas.",
+    projects: "CRDT State Engine · WASM Substrate"
+  },
+  {
+    id: "specimen-rust",
+    name: "Rust / WASM",
+    category: "SYSTEMS COMPUTE",
+    tag: "SPECIMEN // 03",
+    variant: "ivory",
+    rotation: -2,
+    top: "5%",
+    left: "72%",
+    width: "205px",
+    annotation: "Memory-Safe Byte Pipelines",
+    summary: "High-throughput deterministic state convergence compiled to WebAssembly with sub-15ms latency.",
+    projects: "Real-Time Collaboration Substrate"
+  },
+  {
+    id: "specimen-crdt",
+    name: "CRDTs (Yjs)",
+    category: "DISTRIBUTED STATE",
+    tag: "SPECIMEN // 04",
+    variant: "charcoal",
+    rotation: 3,
+    top: "26%",
+    left: "12%",
+    width: "220px",
+    annotation: "Vector Clocks & P2P Mesh",
+    summary: "Conflict-free replicated data types, causal trees, undo/redo state stacks, and local-first convergence.",
+    projects: "Real-Time Collaboration Substrate"
+  },
+  {
+    id: "specimen-gsap",
+    name: "GSAP Motion",
+    category: "CHOREOGRAPHY",
+    tag: "SPECIMEN // 05",
+    variant: "bone",
+    rotation: -4,
+    top: "24%",
+    left: "44%",
+    width: "200px",
+    annotation: "Timeline Scrubbing & Physics",
+    summary: "Frame-accurate scroll-scrub timelines, kinetic layout interpolation, and SVG dial mechanics.",
+    projects: "Cinematic Portfolio · Kinetic Lab"
+  },
+  {
+    id: "specimen-webgl",
+    name: "WebGL 2.0 / GLSL",
+    category: "GRAPHICS PIPELINE",
+    tag: "SPECIMEN // 06",
+    variant: "charcoal",
+    rotation: 2,
+    top: "28%",
+    left: "74%",
+    width: "215px",
+    annotation: "Custom Shaders & Raster",
+    summary: "Fragment & vertex shaders, procedural noise textures, and hardware-accelerated optical lens filters.",
+    projects: "Procedural Shader Workbench · Lens Studio"
+  },
+  {
+    id: "specimen-webrtc",
+    name: "WebSockets & WebRTC",
+    category: "REALTIME NETWORKING",
+    tag: "SPECIMEN // 07",
+    variant: "ivory",
+    rotation: -3,
+    top: "48%",
+    left: "8%",
+    width: "230px",
+    annotation: "Low-Latency Data Channels",
+    summary: "Bidirectional binary communication, optimistic client prediction, and peer signaling brokers.",
+    projects: "Distributed Substrate · Live Workspaces"
+  },
+  {
+    id: "specimen-css",
+    name: "Tailored CSS / Clamp",
+    category: "FLUID ARCHITECTURE",
+    tag: "SPECIMEN // 08",
+    variant: "bone",
+    rotation: 5,
+    top: "46%",
+    left: "40%",
+    width: "225px",
+    annotation: "Mathematical Fluid Scaling",
+    summary: "Sub-pixel compositing, mathematical clamp curves, container queries, and tactile design tokens.",
+    projects: "Editorial Design System · All Projects"
+  },
+  {
+    id: "specimen-figma",
+    name: "Figma & Typography",
+    category: "ART DIRECTION",
+    tag: "SPECIMEN // 09",
+    variant: "charcoal",
+    rotation: -2,
+    top: "49%",
+    left: "71%",
+    width: "220px",
+    annotation: "Tactile Layout Systems",
+    summary: "Editorial broadsheets, micro-interaction ergonomics, optical spacing, and design token schemas.",
+    projects: "Editorial Monograph Systems"
+  }
+];

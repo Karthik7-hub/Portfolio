@@ -1,0 +1,121 @@
+/* Tactile Materials & Optical Surfaces */
+
+/* 1. Heavy Archival Charcoal Paper */
+.paper-sheet {
+  background-color: var(--color-surface-charcoal);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  box-shadow: var(--shadow-paper);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s var(--ease-out-expo);
+}
+
+.paper-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.6;
+}
+
+/* 2. Inverted Warm Bone Paper (Editorial Punch) */
+.paper-sheet-bone {
+  background-color: var(--color-surface-bone);
+  color: var(--color-surface-bone-text);
+  border: 1px solid var(--border-bone);
+  border-radius: 6px;
+  box-shadow: var(--shadow-bone);
+  position: relative;
+  overflow: hidden;
+}
+
+.paper-sheet-bone .caption-text,
+.paper-sheet-bone .index-label {
+  color: var(--color-surface-bone-muted);
+}
+
+.paper-sheet-bone .body-large,
+.paper-sheet-bone .body-regular {
+  color: #2a2a2f;
+}
+
+/* 3. Frosted Optical Glass Lens */
+.glass-lens {
+  background: linear-gradient(135deg, rgba(26, 26, 32, 0.85) 0%, rgba(14, 14, 18, 0.78) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  position: relative;
+}
+
+/* 4. Photographic Plates */
+.photo-plate {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background-color: #121214;
+}
+
+.photo-plate-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(20%) contrast(105%);
+  transition: transform 0.6s var(--ease-out-expo), filter 0.6s ease;
+}
+
+.photo-plate:hover .photo-plate-img {
+  filter: grayscale(0%) contrast(108%);
+}
+
+.photo-plate-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(to top, rgba(12, 12, 14, 0.9) 0%, transparent 100%);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 5. Hairline Architectural Rule */
+.hairline-rule {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-subtle);
+  border: none;
+  margin: 1.5rem 0;
+  transform-origin: left center;
+}
+
+/* Subtle Interactive Tags */
+.editorial-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--color-text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.paper-sheet-bone .editorial-tag {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #333338;
+}

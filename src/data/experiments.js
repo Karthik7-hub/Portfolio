@@ -1,0 +1,95 @@
+/**
+ * Lab & Visual Studies — Archival Book Volumes
+ */
+export const mockExperiments = {
+  sectionTitle: "Lab & Visual Studies",
+  index: "06",
+  lead: "Physical archive of experimental studies, creative computation sketches, and interaction prototypes.",
+  volumes: [
+    {
+      id: "vol-01",
+      number: "VOL. 01",
+      title: "Spring Physics Typography",
+      spineTitle: "SPRING PHYSICS TYPE",
+      category: "KINETIC UI",
+      year: "2026",
+      spineWidth: "82px",
+      openWidth: "560px",
+      height: "410px",
+      variant: "charcoal",
+      summary: "Simulating mass, friction, and fluid spring damping across responsive letterforms on mouse velocity.",
+      learned: "Verlet integration allows sub-millisecond particle cloth physics on CPU without GPU overhead.",
+      tags: ["Canvas 2D", "Verlet Physics", "Spring Math"],
+      media: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+      link: "https://example.com/lab/spring-type"
+    },
+    {
+      id: "vol-02",
+      number: "VOL. 02",
+      title: "Paper Mesh Deformation",
+      spineTitle: "PAPER MESH SHADER",
+      category: "MATERIAL SHADER",
+      year: "2026",
+      spineWidth: "88px",
+      openWidth: "580px",
+      height: "430px",
+      variant: "bone",
+      summary: "Vertex displacement shader simulating the curling, cast shadows, and fiber texture of physical paper sheets.",
+      learned: "Simulating lighting normals on displaced vertices creates deep convincing physical weight.",
+      tags: ["WebGL 2.0", "GLSL", "Three.js"],
+      media: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+      link: "https://example.com/lab/paper-mesh"
+    },
+    {
+      id: "vol-03",
+      number: "VOL. 03",
+      title: "Local-First CRDT Playground",
+      spineTitle: "CRDT STATE ENGINE",
+      category: "DISTRIBUTED SYNC",
+      year: "2025",
+      spineWidth: "80px",
+      openWidth: "560px",
+      height: "395px",
+      variant: "charcoal",
+      summary: "Interactive visualization demonstrating vector clock conflict resolution, causal history, and branch convergence.",
+      learned: "State-based CRDT delta compression reduces p2p synchronization payload sizes by 85%.",
+      tags: ["CRDTs (Yjs)", "WebSockets", "Rust"],
+      media: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80",
+      link: "https://example.com/lab/crdt-playground"
+    },
+    {
+      id: "vol-04",
+      number: "VOL. 04",
+      title: "Optical Glass Refraction",
+      spineTitle: "OPTICAL GLASS LENS",
+      category: "OPTICS & SHADERS",
+      year: "2025",
+      spineWidth: "86px",
+      openWidth: "570px",
+      height: "420px",
+      variant: "bone",
+      summary: "Hardware-accelerated dynamic backdrop filter exploring variable chromatic aberration and physical specular reflections.",
+      learned: "Layered backdrop-filter blurs with custom SVG displacement matrices create realistic frosted optics.",
+      tags: ["CSS Backdrop", "SVG Filters", "GLSL"],
+      media: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80",
+      link: "https://example.com/lab/glass-refraction"
+    },
+    {
+      id: "vol-05",
+      number: "VOL. 05",
+      title: "Spatial Audio Visualizer",
+      spineTitle: "SPATIAL AUDIO FFT",
+      category: "CREATIVE COMPUTE",
+      year: "2025",
+      spineWidth: "82px",
+      openWidth: "560px",
+      height: "405px",
+      variant: "charcoal",
+      summary: "Real-time Fast Fourier Transform spectrum analyzer rendering frequency densities as tactile generative wave topologies.",
+      learned: "Smoothing time constants in Web Audio AnalyserNode produce organic fluid wave responses.",
+      tags: ["Web Audio API", "Canvas", "FFT Analysis"],
+      media: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+      link: "https://example.com/lab/audio-visualizer"
+    }
+  ]
+};
