@@ -837,7 +837,8 @@
     gap: 0.5rem;
   }
 
-  .dino-action-btn {
+  .dino-action-btn,
+  .dino-connected-inline {
     width: 100%;
     justify-content: center;
   }

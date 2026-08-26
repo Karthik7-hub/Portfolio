@@ -24,6 +24,7 @@ export const PaperLoaderScreen = () => {
   const [isTornAway, setIsTornAway] = useState(false);
   const [progress, setProgress] = useState(15);
   const [showErrorGame, setShowErrorGame] = useState(false);
+  const hasTornRef = useRef(false);
 
   const containerRef = useRef(null);
   const leftPanelRef = useRef(null);
@@ -36,45 +37,11 @@ export const PaperLoaderScreen = () => {
     if (rightPanelRef.current) rightPanelRef.current.style.clipPath = RIGHT_CLIP;
   }, []);
 
-  // Progress simulation & fallback timeout while loading
-  useEffect(() => {
-    if (!loading) {
-      setProgress(100);
-      return;
-    }
-
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev < 85) return prev + Math.floor(Math.random() * 12 + 6);
-        return prev;
-      });
-    }, 180);
-
-    // If loading exceeds 3.5 seconds and still not connected, automatically open Dino Game
-    const errorTimer = setTimeout(() => {
-      if (!isLive) {
-        setShowErrorGame(true);
-      }
-    }, 3500);
-
-    return () => {
-      clearInterval(interval);
-      clearTimeout(errorTimer);
-    };
-  }, [loading, isLive]);
-
-  // Automatically trigger Dino Game if connection fails / backend is offline
-  useEffect(() => {
-    if (!loading && !isLive && !isTornAway && !showErrorGame) {
-      const timer = setTimeout(() => {
-        setShowErrorGame(true);
-      }, 350);
-      return () => clearTimeout(timer);
-    }
-  }, [loading, isLive, isTornAway, showErrorGame]);
-
   // Execute Physical Paper Tear Transition
   const tearAndOpen = () => {
+    if (hasTornRef.current) return;
+    hasTornRef.current = true;
+
     const left = leftPanelRef.current;
     const right = rightPanelRef.current;
     const content = contentRef.current;
@@ -103,27 +70,52 @@ export const PaperLoaderScreen = () => {
     tl.to(left, {
       xPercent: -108,
       rotation: -1.8,
-      duration: 1.1,
+      duration: 1.0,
       ease: 'power3.inOut'
-    }, 0.2);
+    }, 0.15);
 
     tl.to(right, {
       xPercent: 108,
       rotation: 1.8,
-      duration: 1.1,
+      duration: 1.0,
       ease: 'power3.inOut'
-    }, 0.2);
+    }, 0.15);
   };
 
-  // Automatically trigger tear when loading completes successfully (only if not in game mode)
+  // Progress simulation: smoothly advances to 100% and then unfolds the portfolio
   useEffect(() => {
-    if (!loading && isLive && !isTornAway && !showErrorGame) {
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        if (prev < 90) return prev + Math.floor(Math.random() * 14 + 8);
+        return prev >= 100 ? 100 : 100;
+      });
+    }, 120);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // When progress reaches 100% or backend finishes, automatically tear and open the portfolio
+  useEffect(() => {
+    if (showErrorGame) return; // Do not auto-close if user is playing
+
+    // If backend finishes fast or progress completes, open monograph after a short visual delay
+    if (!loading || progress >= 100) {
       const timer = setTimeout(() => {
         tearAndOpen();
       }, 400);
       return () => clearTimeout(timer);
     }
-  }, [loading, isLive, isTornAway, showErrorGame]);
+  }, [loading, progress, showErrorGame]);
+
+  // Failsafe maximum timer: always unfold within 1.6s so the user is never stuck
+  useEffect(() => {
+    const failsafe = setTimeout(() => {
+      if (!showErrorGame && !hasTornRef.current) {
+        tearAndOpen();
+      }
+    }, 1600);
+    return () => clearTimeout(failsafe);
+  }, [showErrorGame]);
 
   if (isTornAway) return null;
 
@@ -183,17 +175,17 @@ export const PaperLoaderScreen = () => {
               <span className="loader-status-text">
                 {isLive 
                   ? 'Synchronized with MongoDB Atlas. Unfolding monograph...' 
-                  : 'Syncing archival monograph from database...'}
+                  : (loading ? 'Loading archival monograph...' : 'Unfolding monograph...')}
               </span>
             </div>
 
-            {/* Offline escape trigger if user doesn't want to wait */}
+            {/* Optional escape trigger if user wants to play */}
             <button
               type="button"
               className="loader-offline-skip-btn"
               onClick={() => setShowErrorGame(true)}
             >
-              Backend taking time? Play Dino Runner →
+              Curious? Play Archival Dino Runner →
             </button>
 
           </div>

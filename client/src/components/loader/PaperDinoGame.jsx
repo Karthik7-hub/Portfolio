@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { RotateCcw, Play, Zap, CheckCircle2 } from 'lucide-react';
+import { RotateCcw, Play, CheckCircle2 } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 
 export const PaperDinoGame = ({ onRetryConnection, onProceedOffline }) => {
@@ -277,7 +277,6 @@ export const PaperDinoGame = ({ onRetryConnection, onProceedOffline }) => {
       {/* Game Header HUD */}
       <div className="dino-hud-row">
         <div className="dino-tagline">
-          <Zap size={13} style={{ color: '#8a6230' }} />
           <span>ARCHIVAL PAPER RUNNER // OFFLINE MINI-GAME</span>
         </div>
         <div className="dino-scores">
@@ -321,22 +320,22 @@ export const PaperDinoGame = ({ onRetryConnection, onProceedOffline }) => {
 
       {/* Bottom Action Triggers */}
       <div className="dino-actions-row">
-        <button
-          type="button"
-          className="dino-action-btn primary-reconnect"
-          onClick={() => {
-            onRetryConnection?.();
-            retryFetch?.();
-          }}
-        >
-          <RotateCcw size={14} />
-          <span>Reconnect Database</span>
-        </button>
-
-        {isLive && (
-          <div className="dino-live-badge">
-            <CheckCircle2 size={13} color="#2e7d32" />
-            <span>Database Connected</span>
+        {!isLive ? (
+          <button
+            type="button"
+            className="dino-action-btn primary-reconnect"
+            onClick={() => {
+              onRetryConnection?.();
+              retryFetch?.();
+            }}
+          >
+            <RotateCcw size={14} />
+            <span>Reconnect Database</span>
+          </button>
+        ) : (
+          <div className="dino-connected-inline">
+            <CheckCircle2 size={13} />
+            <span>Connected</span>
           </div>
         )}
 

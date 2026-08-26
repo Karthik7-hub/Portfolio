@@ -11,10 +11,10 @@ export const ProjectsStage = () => {
   const [dragDirection, setDragDirection] = useState(0);
   const trackRef = useRef(null);
 
-  // Scalable project catalog: filter featured projects (or slice top 3)
-  const featuredProjects = (projects || []).filter((p) => p.featured !== false).slice(0, 3);
-  const totalProjects = featuredProjects.length || 3;
-  const maxDragX = (totalProjects - 1) * ITEM_WIDTH;
+  // Scalable project catalog: filter featured projects
+  const featuredProjects = (projects || []).filter((p) => p.featured !== false);
+  const totalProjects = featuredProjects.length || 4;
+  const maxDragX = Math.max(0, (totalProjects - 1) * ITEM_WIDTH);
 
   const currentProject = featuredProjects[activeProjectIndex] || featuredProjects[0] || {};
   const isRight = activeProjectIndex % 2 !== 0;

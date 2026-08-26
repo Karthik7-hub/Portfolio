@@ -5,7 +5,7 @@ export const mockProjects = [
   {
     id: "project-01",
     index: "01",
-    total: "03",
+    total: "04",
     title: "Real-Time Live Auction System",
     subtitle: "Synchronized Live Bidding Engine",
     category: "Real-Time Distributed Web",
@@ -36,7 +36,7 @@ export const mockProjects = [
   {
     id: "project-02",
     index: "02",
-    total: "03",
+    total: "04",
     title: "Anand Utsav",
     subtitle: "One Digital Marketplace for Every Celebration",
     category: "Marketplace & ML Search",
@@ -67,7 +67,38 @@ export const mockProjects = [
   {
     id: "project-03",
     index: "03",
-    total: "03",
+    total: "04",
+    title: "LanArcade: Local Multiplayer Arcade",
+    subtitle: "Offline-First Host Engine & WebSocket Broker",
+    category: "Distributed Mesh & Real-Time Systems",
+    year: "2026 — v1.0.5",
+    role: "Systems & Engine Architect",
+    summary: "An offline-first local multiplayer arcade platform designed for trains, road trips, and dead zones. One device hosts an authoritative QuickJS game engine and local WebSocket broker over Wi-Fi hotspots, allowing nearby phones to join instantly via web browsers with zero internet or accounts.",
+    details: [
+      "Engineered a host-authoritative game runtime in Flutter using embedded QuickJS to execute deterministic JavaScript game logic (UNO, Project Coop) completely offline.",
+      "Built an ad-hoc local discovery and low-latency state synchronization bridge combining mDNS, local HTTP asset serving (shelf), and WebSocket broadcasts over local Wi-Fi."
+    ],
+    tech: ["Flutter", "Dart", "WebSockets", "QuickJS", "React.js", "SQLite (Drift)", "mDNS"],
+    media: {
+      hero: "https://ik.imagekit.io/captain0795/portfolio_assets/lan_arcade_hero.jpg",
+      alt: "LanArcade Offline Local Multiplayer Platform Interface",
+      aspect: "16/9",
+      caption: "Fig 03 — Host-Authoritative QuickJS Game Kernel & Local WebSocket Broadcast Grid"
+    },
+    metrics: [
+      { label: "Host Architecture", value: "Authoritative QuickJS" },
+      { label: "Sync Protocol", value: "Local WebSockets" },
+      { label: "Cloud Dependency", value: "0% (Offline-First)" }
+    ],
+    links: {
+      demo: "https://github.com/Karthik7-hub/LanArcade/releases/tag/v1.0.5",
+      source: "https://github.com/Karthik7-hub/LanArcade"
+    }
+  },
+  {
+    id: "project-04",
+    index: "04",
+    total: "04",
     title: "AISS: AI Exam Evaluation System",
     subtitle: "AI-Powered Handwritten Script Evaluation",
     category: "AI Systems & OCR Agents",
@@ -83,7 +114,7 @@ export const mockProjects = [
       hero: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80",
       alt: "AISS AI Exam Evaluation System Interface",
       aspect: "16/10",
-      caption: "Fig 03 — LangGraph RAG Agent Workflow & QR Script Mapping"
+      caption: "Fig 04 — LangGraph RAG Agent Workflow & QR Script Mapping"
     },
     metrics: [
       { label: "AI Orchestration", value: "LangGraph Agents" },

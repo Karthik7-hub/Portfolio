@@ -50,6 +50,17 @@ export const mockWriting = {
       excerpt: "Why competitive programming isn't just about speed—it's about building intuition for edge cases, memory limits, and simple abstractions.",
       topics: ["C++", "Competitive Programming", "DSA", "Problem Solving"],
       url: "https://github.com/Karthik7-hub"
+    },
+    {
+      id: "note-05",
+      number: "05",
+      title: "Building an Offline-First Local Multiplayer Arcade for Trains & Dead Zones",
+      publication: "Architecture Notes",
+      date: "Upcoming",
+      readTime: "5 min read",
+      excerpt: "How to turn nearby phones into an instant zero-cloud local arcade over Wi-Fi hotspots when traveling through internet dead zones, using host-authoritative QuickJS engines.",
+      topics: ["Flutter", "Offline-First", "WebSockets", "QuickJS", "Game Architecture"],
+      url: "https://github.com/Karthik7-hub/LanArcade"
     }
   ]
 };
