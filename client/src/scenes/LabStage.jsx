@@ -10,6 +10,7 @@ export const LabStage = () => {
   const volumes = (lab?.volumes && lab.volumes.length) ? lab.volumes : mockExperiments.volumes;
   const [activeVolumeId, setActiveVolumeId] = useState(volumes[0]?.id || volumes[0]?.keyId || 'vol-01');
   const [isUserInteracting, setIsUserInteracting] = useState(false);
+  const resumeTimerRef = useRef(null); // grace-period timer before auto-cycle resumes after hover
   // Ambient Archival Clock / Auto-Cycle Effect (Disabled when side menu is active <= 900px)
   useEffect(() => {
     if (isUserInteracting || !volumes.length || (typeof window !== 'undefined' && window.innerWidth <= 900)) {

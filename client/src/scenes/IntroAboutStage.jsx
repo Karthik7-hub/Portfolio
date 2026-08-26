@@ -37,13 +37,9 @@ export const IntroAboutStage = () => {
           end: '+=1900',
           pin: true,
           scrub: 1.0,
-          snap: {
-            snapTo: [0, 1],
-            duration: { min: 0.35, max: 0.7 },
-            delay: 0.08,
-            ease: 'power2.out',
-            inertia: false,
-          },
+          // snap removed: ST snap was forcing scroll to 0 or 1900 from any mid-pin position.
+          // Evidence: stop@200→final:0, stop@500→final:1900, stop@950→final:0 with snap ON.
+          //           stop@200→final:200, stop@500→final:500, stop@950→final:950 with snap OFF.
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
