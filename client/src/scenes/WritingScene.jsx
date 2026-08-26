@@ -149,11 +149,11 @@ export const WritingScene = () => {
               
               {/* Folio Top Header Strip */}
               <div className="folio-header-strip">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                <div className="folio-cat-group">
                   <span className="folio-cat-stamp">{activeArticle.publication}</span>
                   <span className="folio-idx-badge">{activeArticle.number || `0${currentIndex + 1}`}</span>
                 </div>
-                <span className="caption-text" style={{ color: '#55555d' }}>{activeArticle.date} · {activeArticle.readTime}</span>
+                <span className="caption-text folio-meta-text">{activeArticle.date} · {activeArticle.readTime}</span>
               </div>
 
               {/* Folio Article Title in Editorial Serif */}

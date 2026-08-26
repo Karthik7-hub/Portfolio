@@ -104,44 +104,53 @@ export const IntroAboutStage = () => {
       }, 0.78);
     });
 
-    // Mobile / Tablet (<= 900px): Clean mobile unpinned layered scrub
+    // Mobile / Tablet (<= 900px): Clean pinned horizontal wipe (Section 01 goes LEFT, Section 02 comes from RIGHT)
     mm.add('(max-width: 900px)', () => {
       const stageEl = containerRef.current;
       if (!stageEl) return;
 
-      if (layoutRef.current) gsap.set(layoutRef.current, { y: 0 });
+      if (layoutRef.current) gsap.set(layoutRef.current, { clearProps: 'all' });
       gsap.set(aboutPaperRef.current, { x: '100vw', opacity: 0, pointerEvents: 'none' });
+      if (aboutHeadingRef.current) gsap.set(aboutHeadingRef.current, { opacity: 1, y: 0 });
+      if (aboutTenetsRef.current) gsap.set(aboutTenetsRef.current, { opacity: 1, y: 0 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           id: 'intro-about-trigger-mobile',
           trigger: stageEl,
           start: 'top top',
-          end: '+=1000',
-          pin: false,
-          scrub: 0.6,
+          end: '+=750',
+          pin: stageEl,
+          pinSpacing: true,
+          scrub: 0.5,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
-            if (layoutRef.current) {
-              layoutRef.current.style.pointerEvents = self.progress >= 0.95 ? 'none' : 'auto';
+            if (aboutPaperRef.current) {
+              aboutPaperRef.current.style.pointerEvents = self.progress >= 0.5 ? 'auto' : 'none';
             }
           },
         },
       });
 
-      if (layoutRef.current) {
-        tl.to(layoutRef.current, { y: 1000, ease: 'none', duration: 1.0 }, 0);
-      }
-
-      tl.to([headlineLine1Ref.current, headlineLine2Ref.current, headlineLine3Ref.current, headlineLine4Ref.current], { x: '-50vw', opacity: 0, ease: 'power1.inOut', stagger: 0.02, duration: 0.35 }, 0.02)
-        .to(introSubtextRef.current, { opacity: 0, ease: 'power1.inOut', duration: 0.3 }, 0.05)
-        .to(introPhotoRef.current, { opacity: 0, scale: 0.92, ease: 'power1.inOut', duration: 0.35 }, 0.05)
-        .to(introGlassBadgeRef.current, { opacity: 0, ease: 'power1.inOut', duration: 0.3 }, 0.05)
-        .to(introHudRef.current, { opacity: 0, ease: 'power1.inOut', duration: 0.25 }, 0.04)
-        .fromTo(aboutPaperRef.current, { x: '100vw', opacity: 0, pointerEvents: 'none' }, { x: '0vw', opacity: 1, pointerEvents: 'auto', ease: 'power1.out', duration: 0.45 }, 0.2)
-        .fromTo(aboutHeadingRef.current, { opacity: 0, y: 15 }, { opacity: 1, y: 0, ease: 'power1.out', duration: 0.3 }, 0.35)
-        .fromTo(aboutTenetsRef.current, { opacity: 0, y: 15 }, { opacity: 1, y: 0, ease: 'power1.out', duration: 0.3 }, 0.4)
-        .to(aboutPaperRef.current, { y: -80, opacity: 0, pointerEvents: 'none', ease: 'power1.in', duration: 0.2 }, 0.78);
+      // Section 01 elements slide to the LEFT
+      tl.to([headlineLine1Ref.current, headlineLine2Ref.current, headlineLine3Ref.current, headlineLine4Ref.current], { 
+        x: '-60vw', 
+        opacity: 0, 
+        ease: 'power1.inOut', 
+        stagger: 0.02, 
+        duration: 0.4 
+      }, 0)
+      .to(introSubtextRef.current, { x: '-40vw', opacity: 0, ease: 'power1.inOut', duration: 0.35 }, 0.05)
+      .to(introPhotoRef.current, { x: '-30vw', opacity: 0, scale: 0.94, ease: 'power1.inOut', duration: 0.35 }, 0.05)
+      .to(introGlassBadgeRef.current, { x: '-30vw', opacity: 0, ease: 'power1.inOut', duration: 0.3 }, 0.05)
+      .to(introHudRef.current, { opacity: 0, ease: 'power1.inOut', duration: 0.25 }, 0.02)
+      
+      // Section 02 comes in from the RIGHT
+      .fromTo(aboutPaperRef.current, 
+        { x: '100vw', opacity: 0 }, 
+        { x: '0vw', opacity: 1, ease: 'power1.out', duration: 0.5 }, 
+        0.18
+      );
     });
 
     return () => mm.revert();

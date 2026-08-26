@@ -8,12 +8,13 @@ gsap.registerPlugin(ScrollTrigger);
 export const useSmoothScroll = () => {
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 2.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.5,
+      touchMultiplier: 1.0,
+      infinite: false,
     });
 
     window.__lenis = lenis;
@@ -21,7 +22,7 @@ export const useSmoothScroll = () => {
 
     const updateTicker = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(updateTicker);
-    gsap.ticker.lagSmoothing(500, 33);
+    gsap.ticker.lagSmoothing(0);
 
     // Single ScrollTrigger refresh after mount to ensure pin spacers are correct.
     const refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 200);
