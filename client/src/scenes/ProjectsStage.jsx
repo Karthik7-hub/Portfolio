@@ -6,7 +6,7 @@ import { usePortfolio } from '../context/PortfolioContext';
 const ITEM_WIDTH = 54; // exact width in px of each indicator slot
 
 export const ProjectsStage = () => {
-  const { projects } = usePortfolio();
+  const { projects, profile } = usePortfolio();
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const [dragDirection, setDragDirection] = useState(0);
   const trackRef = useRef(null);
@@ -27,6 +27,32 @@ export const ProjectsStage = () => {
   const goToNext = () => {
     setDragDirection(1);
     setActiveProjectIndex((prev) => (prev < totalProjects - 1 ? prev + 1 : 0));
+  };
+
+  // Touch swipe support for mobile
+  const touchStartXRef = useRef(null);
+  const touchStartYRef = useRef(null);
+
+  const handleTouchStart = (e) => {
+    touchStartXRef.current = e.touches[0].clientX;
+    touchStartYRef.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartXRef.current === null || touchStartYRef.current === null) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
+    const deltaY = e.changedTouches[0].clientY - touchStartYRef.current;
+    touchStartXRef.current = null;
+    touchStartYRef.current = null;
+
+    // Only trigger if horizontal swipe is prominent (> 45px) and greater than vertical scroll
+    if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+      if (deltaX < 0) {
+        goToNext();
+      } else {
+        goToPrev();
+      }
+    }
   };
 
   // Keyboard navigation: Left and Right arrow keys cycle through projects
@@ -63,15 +89,21 @@ export const ProjectsStage = () => {
       {/* Top Scene Header HUD */}
       <div className="content-constrained" style={{ width: '100%', zIndex: 40 }}>
         <div className="scene-header" style={{ marginBottom: 0 }}>
-          <span className="scene-index">03 / SELECTED WORKS</span>
+          <span className="scene-index">
+            {profile?.sections?.work?.index || '03'} / {profile?.sections?.work?.header || 'SELECTED WORKS'}
+          </span>
           <span className="scene-category">
-            FEATURED MONOGRAPH // 0{activeProjectIndex + 1} OF 0{totalProjects}
+            {profile?.sections?.work?.category || 'FEATURED MONOGRAPH'} // 0{activeProjectIndex + 1} OF 0{totalProjects}
           </span>
         </div>
       </div>
 
       {/* Main Viewport Stage Carousel Frame */}
-      <div className="content-constrained works-carousel-viewport">
+      <div 
+        className="content-constrained works-carousel-viewport"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         <AnimatePresence mode="wait" custom={dragDirection}>
           <motion.div
             key={currentProject._id || currentProject.slug || activeProjectIndex}

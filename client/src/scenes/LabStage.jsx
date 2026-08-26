@@ -6,38 +6,24 @@ import { mockExperiments } from '../data/experiments';
 const AUTO_CYCLE_INTERVAL = 4000; // 4s per volume
 
 export const LabStage = () => {
-  const { lab } = usePortfolio();
+  const { lab, profile } = usePortfolio();
   const volumes = (lab?.volumes && lab.volumes.length) ? lab.volumes : mockExperiments.volumes;
   const [activeVolumeId, setActiveVolumeId] = useState(volumes[0]?.id || volumes[0]?.keyId || 'vol-01');
   const [isUserInteracting, setIsUserInteracting] = useState(false);
-  const [timerProgress, setTimerProgress] = useState(0);
-  const resumeTimerRef = useRef(null);
-
-  // Ambient Archival Clock / Auto-Cycle Effect
+  // Ambient Archival Clock / Auto-Cycle Effect (Disabled when side menu is active <= 900px)
   useEffect(() => {
-    if (isUserInteracting || !volumes.length) {
-      setTimerProgress(0);
+    if (isUserInteracting || !volumes.length || (typeof window !== 'undefined' && window.innerWidth <= 900)) {
       return;
     }
 
-    const stepMs = 50;
-    const increment = (stepMs / AUTO_CYCLE_INTERVAL) * 100;
-
     const interval = setInterval(() => {
-      setTimerProgress((prev) => {
-        if (prev >= 100) {
-          // Advance to next volume in sequence
-          setActiveVolumeId((currId) => {
-            const currentIndex = volumes.findIndex((v) => (v.id === currId || v.keyId === currId));
-            const nextIndex = (currentIndex + 1) % volumes.length;
-            const nextVol = volumes[nextIndex];
-            return nextVol.id || nextVol.keyId || 'vol-01';
-          });
-          return 0;
-        }
-        return prev + increment;
+      setActiveVolumeId((currId) => {
+        const currentIndex = volumes.findIndex((v) => (v.id === currId || v.keyId === currId));
+        const nextIndex = (currentIndex + 1) % volumes.length;
+        const nextVol = volumes[nextIndex];
+        return nextVol.id || nextVol.keyId || 'vol-01';
       });
-    }, stepMs);
+    }, AUTO_CYCLE_INTERVAL);
 
     return () => clearInterval(interval);
   }, [isUserInteracting, volumes]);
@@ -63,8 +49,12 @@ export const LabStage = () => {
       {/* Top Header HUD */}
       <div className="content-constrained" style={{ width: '100%', zIndex: 30 }}>
         <div className="scene-header" style={{ marginBottom: 0 }}>
-          <span className="scene-index">{mockExperiments.index} / LAB & VISUAL STUDIES</span>
-          <span className="scene-category">ARCHIVAL NOTEBOOK VOLUMES</span>
+          <span className="scene-index">
+            {profile?.sections?.lab?.index || lab?.index || '06'} / {profile?.sections?.lab?.header || 'LAB & VISUAL STUDIES'}
+          </span>
+          <span className="scene-category">
+            {profile?.sections?.lab?.category || 'ARCHIVAL NOTEBOOK VOLUMES'}
+          </span>
         </div>
       </div>
 
@@ -73,6 +63,27 @@ export const LabStage = () => {
         className="content-constrained lab-shelf-viewport"
         onMouseLeave={handleMouseLeaveShelf}
       >
+
+        {/* Mobile Volume Selector Tabs (Hidden on Desktop) */}
+        <div className="mobile-lab-tabs-bar">
+          {volumes.map((vol) => {
+            const vId = vol.id || vol.keyId;
+            const isActive = activeVolumeId === vId;
+            return (
+              <button
+                key={`tab-${vId}`}
+                type="button"
+                className={`mobile-lab-tab-btn ${isActive ? 'is-active-tab' : ''}`}
+                onClick={() => {
+                  setIsUserInteracting(true);
+                  setActiveVolumeId(vId);
+                }}
+              >
+                <span className="mobile-tab-num">{vol.number}</span>
+              </button>
+            );
+          })}
+        </div>
 
         {/* Centered Archival Bookshelf Array */}
         <div className="lab-shelf-centered-array">
@@ -108,7 +119,7 @@ export const LabStage = () => {
 
                   {/* Center: Horizontal Natural Study Title Plate */}
                   <div className="spine-title-horizontal-block">
-                    <span className="spine-study-tag">STUDY</span>
+                    <span className="spine-study-tag">{profile?.sections?.lab?.studyTag || 'STUDY'}</span>
                     <h4 className="spine-title-text">{vol.title}</h4>
                     <span className="spine-tag-pill">{vol.tags[0]}</span>
                   </div>
@@ -168,7 +179,7 @@ export const LabStage = () => {
                     </p>
 
                     <div className="notebook-finding-box">
-                      <span className="caption-text" style={{ color: '#55555d', fontWeight: 600 }}>KEY TAKEAWAY</span>
+                      <span className="caption-text" style={{ color: '#55555d', fontWeight: 600 }}>{profile?.sections?.lab?.takeawayTag || 'KEY TAKEAWAY'}</span>
                       <p className="notebook-finding-text">
                         "{vol.learned}"
                       </p>
@@ -188,7 +199,7 @@ export const LabStage = () => {
                       rel="noreferrer"
                       className="notebook-launch-btn"
                     >
-                      <span>Launch Interactive Study</span>
+                      <span>{vol.buttonText || profile?.sections?.lab?.buttonText || 'Launch Interactive Study'}</span>
                       <ArrowUpRight size={13} />
                     </a>
                   </div>
@@ -211,8 +222,12 @@ export const LabStage = () => {
       {/* Bottom Track HUD */}
       <div className="content-constrained" style={{ width: '100%', zIndex: 30 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-subtle)', paddingTop: '0.65rem' }}>
-          <span className="caption-text">PHYSICAL ARCHIVE // {mockExperiments.volumes.length} VOLUMES</span>
-          <span className="caption-text">HOVER OR CLICK ANY VOLUME TO INSPECT ↓</span>
+          <span className="caption-text">
+            {profile?.sections?.lab?.footer || 'PHYSICAL ARCHIVE'} // {volumes.length} VOLUMES
+          </span>
+          <span className="caption-text">
+            {profile?.sections?.lab?.hint || 'HOVER OR CLICK ANY VOLUME TO INSPECT ↓'}
+          </span>
         </div>
       </div>
 

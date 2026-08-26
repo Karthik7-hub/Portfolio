@@ -6,17 +6,17 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const SECTION_ANCHORS = [
-  '.pinned-stage-viewport',
-  '.cinematic-works-stage',
-  '.experience-wheel-stage',
-  '.skills-desk-stage',
-  '.lab-bookshelf-stage',
-  '.writing-single-stage',
-  '.the-last-desk-scene',
+  '#intro',
+  '#work',
+  '#experience',
+  '#practice',
+  '#lab',
+  '#writing',
+  '#contact',
 ];
 
-// 6% of viewport — tight enough to avoid false triggers inside pinned stages
-const PROXIMITY_PX = () => window.innerHeight * 0.06;
+// Subtle proximity threshold — tight enough to avoid false triggers inside pinned stages
+const PROXIMITY_PX = () => window.innerHeight * 0.05;
 
 export const useSmoothScroll = () => {
   useEffect(() => {
@@ -49,8 +49,8 @@ export const useSmoothScroll = () => {
     // This avoids the `scrollend` over-firing problem and the double-fire
     // race condition from the previous version.
     // -------------------------------------------------------------------------
-    let isSnapping  = false;
-    let snapArmed   = false;
+    let isSnapping = false;
+    let snapArmed = false;
     let snapTimeout = null;
     let safetyTimer = null;
 
@@ -96,8 +96,8 @@ export const useSmoothScroll = () => {
 
     // Lenis velocity listener — pure internal event, no native scroll listener
     lenis.on('scroll', ({ velocity }) => {
-      // Block all new arms while a snap is in flight
-      if (isSnapping || window.__navHookActive) {
+      // Disable auto-positioning / proximity snapping when the side menu is active (<= 900px)
+      if (window.innerWidth <= 900 || isSnapping || window.__navHookActive) {
         clearTimeout(snapTimeout);
         snapArmed = false;
         return;

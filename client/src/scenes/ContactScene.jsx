@@ -21,8 +21,8 @@ export const ContactScene = () => {
       {/* Top Header HUD */}
       <div className="content-constrained" style={{ width: '100%', zIndex: 30 }}>
         <div className="scene-header" style={{ marginBottom: 0 }}>
-          <span className="scene-index">08 / CONCLUSION</span>
-          <span className="scene-category">THE LAST DESK // PHYSICAL WORKSPACE</span>
+          <span className="scene-index">{profile?.sections?.contact?.index || contact.index || '08'} / {profile?.sections?.contact?.header || 'CONCLUSION'}</span>
+          <span className="scene-category">{profile?.sections?.contact?.category || 'THE LAST DESK // PHYSICAL WORKSPACE'}</span>
         </div>
       </div>
 
@@ -44,11 +44,9 @@ export const ContactScene = () => {
               OBJECT 1: SECONDARY PAPER SCRAP (Working Notes under main sheet)
               ========================================================= */}
           <div className="desk-scrap-sheet scrap-one">
-            <span className="scrap-tag">NOTES // LOG</span>
-            <p className="scrap-text">
-              • Auction timers synced<br/>
-              • FAISS embeddings verified<br/>
-              • learn by building
+            <span className="scrap-tag">{contact.notesTag || 'NOTES // LOG'}</span>
+            <p className="scrap-text" style={{ whiteSpace: 'pre-line' }}>
+              {contact.notesLog || '• Auction timers synced\n• FAISS embeddings verified\n• learn by building'}
             </p>
           </div>
 
@@ -56,8 +54,8 @@ export const ContactScene = () => {
               OBJECT 2: SMALL CODE INDEX SLIP
               ========================================================= */}
           <div className="desk-scrap-sheet scrap-two">
-            <span className="scrap-mono-code">SPECIMEN // 2026</span>
-            <span className="scrap-title">Vana Karthik</span>
+            <span className="scrap-mono-code">SPECIMEN // {profile?.brandYear || contact.callingCard?.year || '2026'}</span>
+            <span className="scrap-title">{profile?.name || 'Vana Karthik'}</span>
           </div>
 
           {/* =========================================================
@@ -73,7 +71,9 @@ export const ContactScene = () => {
             
             {/* Note Header / Date */}
             <div className="note-top-header">
-              <span className="note-mono-stamp">SRIKAKULAM // 2026</span>
+              <span className="note-mono-stamp">
+                {profile?.location ? profile.location.split(',')[0].trim().toUpperCase() : 'SRIKAKULAM'} // {profile?.brandYear || contact.callingCard?.year || '2026'}
+              </span>
               <span className="note-pin-mark">+</span>
             </div>
 
@@ -93,7 +93,7 @@ export const ContactScene = () => {
               
               {/* Handwritten Cursive Callout */}
               <div className="note-handwritten-callout">
-                <span className="handwritten-text">drop me a line</span>
+                <span className="handwritten-text">{contact.handwrittenNote || 'drop me a line'}</span>
                 <svg className="handwritten-arrow-svg" viewBox="0 0 45 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M2 10C12 11 30 13 40 5M40 5L33 3M40 5L36 12" stroke="#111113" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -150,7 +150,7 @@ export const ContactScene = () => {
               </div>
 
               <span className="note-colophon-stamp">
-                Vana Karthik — 2026
+                {contact.colophon || `${profile?.name || 'Vana Karthik'} — 2026`}
               </span>
             </div>
 
@@ -174,13 +174,13 @@ export const ContactScene = () => {
           <div className="desk-paper-calling-slip">
             <div className="calling-card-brass-eyelet" />
             <div className="calling-card-header">
-              <span className="calling-card-tag">STUDIO DISPATCH</span>
-              <span className="calling-card-year">2026</span>
+              <span className="calling-card-tag">{contact.callingCard?.tag || 'STUDIO DISPATCH'}</span>
+              <span className="calling-card-year">{contact.callingCard?.year || '2026'}</span>
             </div>
             
             <div className="calling-card-body">
-              <span className="calling-card-role">Design & Systems</span>
-              <span className="calling-card-direct">Direct Inquiry Line</span>
+              <span className="calling-card-role">{contact.callingCard?.role || 'Design & Systems'}</span>
+              <span className="calling-card-direct">{contact.callingCard?.direct || 'Direct Inquiry Line'}</span>
             </div>
 
             <a 
@@ -188,7 +188,7 @@ export const ContactScene = () => {
               className="calling-card-action-btn"
               title="Compose Email"
             >
-              <span>Mail Dispatch</span>
+              <span>{contact.callingCard?.buttonText || 'Mail Dispatch'}</span>
               <ArrowUpRight size={12} />
             </a>
           </div>
@@ -199,8 +199,8 @@ export const ContactScene = () => {
       {/* Quiet Bottom Horizon */}
       <div className="content-constrained" style={{ width: '100%', zIndex: 30 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-subtle)', paddingTop: '0.65rem' }}>
-          <span className="caption-text">END OF MONOGRAPH // THE LAST DESK</span>
-          <span className="caption-text">SCROLL TOP TO RESTART ↑</span>
+          <span className="caption-text">{profile?.sections?.contact?.footer || 'END OF MONOGRAPH // THE LAST DESK'}</span>
+          <span className="caption-text">{profile?.sections?.contact?.hint || 'SCROLL TOP TO RESTART ↑'}</span>
         </div>
       </div>
 

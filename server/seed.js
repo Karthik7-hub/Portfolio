@@ -11,11 +11,11 @@ export const seedDatabase = async () => {
   console.log('[Seed] Checking database collections...');
 
   // 1. Profile
-  const profileCount = await Profile.countDocuments();
-  if (profileCount === 0) {
+  const existingProfile = await Profile.findOne();
+  if (!existingProfile) {
     await Profile.create({
       name: "Vana Karthik",
-      title: "Computer Science Undergraduate · Full-Stack Developer",
+      title: "NIT Raipur Undergraduate",
       location: "Srikakulam, Andhra Pradesh, India",
       availability: "Open for internships / opportunities",
       hero: {
@@ -57,20 +57,90 @@ export const seedDatabase = async () => {
           }
         ]
       },
+      brandYear: "2026",
+      navigation: [
+        { index: "01", label: "Intro", target: "#intro" },
+        { index: "02", label: "About", target: "#about" },
+        { index: "03", label: "Work", target: "#work" },
+        { index: "04", label: "Experience", target: "#experience" },
+        { index: "05", label: "Skills", target: "#practice" },
+        { index: "06", label: "Lab", target: "#lab" },
+        { index: "07", label: "Writing", target: "#writing" },
+        { index: "08", label: "Contact", target: "#contact" }
+      ],
+      sections: {
+        intro: { index: "01", header: "ARCHIVE", footer: "01 // MONOGRAPH ENTRANCE", hint: "SCROLL TO UNFURL SCENE 02 ↓" },
+        about: { index: "02", header: "PERSPECTIVE", category: "PHILOSOPHY & CRAFT" },
+        work: { index: "03", header: "SELECTED WORKS", category: "FEATURED MONOGRAPH" },
+        experience: { index: "04", header: "CAREER CHRONOLOGY", category: "CHRONOLOGY DIAL" },
+        practice: { index: "05", header: "PRACTICES & DISCIPLINES", category: "TYPE SPECIMENS // DESK SURFACE", footer: "CURATED ARTIFACTS", hint: "HOVER SPECIMEN TO REVEAL TECHNICAL SPECIFICATION ↓" },
+        lab: { index: "06", header: "LAB & VISUAL STUDIES", category: "ARCHIVAL NOTEBOOK VOLUMES", footer: "PHYSICAL ARCHIVE", hint: "HOVER OR CLICK ANY VOLUME TO INSPECT ↓" },
+        writing: { index: "07", header: "WRITING & NOTES", category: "LOOSE EDITORIAL SHEETS", title: "Writing & Notes", lead: "Notes on systems, interfaces, experiments, and things I learned while building them.", footer: "EDITORIAL ESSAYS", hint: "HOVER ANY ARTICLE TO INSPECT FOLIO ↓" },
+        contact: { index: "08", header: "CONCLUSION", category: "THE LAST DESK // PHYSICAL WORKSPACE", footer: "END OF MONOGRAPH // THE LAST DESK", hint: "SCROLL TOP TO RESTART ↑" }
+      },
       contact: {
         index: "08",
         sectionTitle: "Contact",
         heading: "Have a problem? Give me one.",
         subtext: "Whether you have an interesting challenge to solve, want to collaborate on a project, or just want to say hi—drop me an email.",
         email: "vkarthik4321@gmail.com",
+        handwrittenNote: "drop me a line",
+        notesLog: "• Auction timers synced\n• FAISS embeddings verified\n• learn by building",
+        notesTag: "NOTES // LOG",
+        callingCard: {
+          tag: "STUDIO DISPATCH",
+          year: "2026",
+          role: "Design & Systems",
+          direct: "Direct Inquiry Line",
+          buttonText: "Mail Dispatch"
+        },
         socials: [
           { label: "GitHub", handle: "Karthik7-hub", url: "https://github.com/Karthik7-hub" },
           { label: "LinkedIn", handle: "in/vana-karthik", url: "https://www.linkedin.com/in/vana-karthik-36aa25290" }
         ],
-        colophon: "Designed as an editorial monograph. Crafted with React, GSAP, and Custom CSS."
+        colophon: "Follow me on these platforms for updates, projects, and insights."
       }
     });
     console.log('[Seed] Profile created.');
+  } else {
+    await Profile.updateOne({ _id: existingProfile._id }, { 
+      $set: { 
+        title: "NIT Raipur Undergraduate",
+        brandYear: "2026",
+        "contact.colophon": "Follow me on these platforms for updates, projects, and insights.",
+        "contact.callingCard": {
+          tag: "STUDIO DISPATCH",
+          year: "2026",
+          role: "Design & Systems",
+          direct: "Direct Inquiry Line",
+          buttonText: "Mail Dispatch"
+        },
+        "contact.notesLog": "• Auction timers synced\n• FAISS embeddings verified\n• learn by building",
+        "contact.notesTag": "NOTES // LOG",
+        "contact.handwrittenNote": "drop me a line",
+        navigation: [
+          { index: "01", label: "Intro", target: "#intro" },
+          { index: "02", label: "About", target: "#about" },
+          { index: "03", label: "Work", target: "#work" },
+          { index: "04", label: "Experience", target: "#experience" },
+          { index: "05", label: "Skills", target: "#practice" },
+          { index: "06", label: "Lab", target: "#lab" },
+          { index: "07", label: "Writing", target: "#writing" },
+          { index: "08", label: "Contact", target: "#contact" }
+        ],
+        sections: {
+          intro: { index: "01", header: "ARCHIVE", footer: "01 // MONOGRAPH ENTRANCE", hint: "SCROLL TO UNFURL SCENE 02 ↓" },
+          about: { index: "02", header: "PERSPECTIVE", category: "PHILOSOPHY & CRAFT" },
+          work: { index: "03", header: "SELECTED WORKS", category: "FEATURED MONOGRAPH" },
+          experience: { index: "04", header: "CAREER CHRONOLOGY", category: "CHRONOLOGY DIAL" },
+          practice: { index: "05", header: "PRACTICES & DISCIPLINES", category: "TYPE SPECIMENS // DESK SURFACE", footer: "CURATED ARTIFACTS", hint: "HOVER SPECIMEN TO REVEAL TECHNICAL SPECIFICATION ↓" },
+          lab: { index: "06", header: "LAB & VISUAL STUDIES", category: "ARCHIVAL NOTEBOOK VOLUMES", footer: "PHYSICAL ARCHIVE", hint: "HOVER OR CLICK ANY VOLUME TO INSPECT ↓" },
+          writing: { index: "07", header: "WRITING & NOTES", category: "LOOSE EDITORIAL SHEETS", title: "Writing & Notes", lead: "Notes on systems, interfaces, experiments, and things I learned while building them.", footer: "EDITORIAL ESSAYS", hint: "HOVER ANY ARTICLE TO INSPECT FOLIO ↓" },
+          contact: { index: "08", header: "CONCLUSION", category: "THE LAST DESK // PHYSICAL WORKSPACE", footer: "END OF MONOGRAPH // THE LAST DESK", hint: "SCROLL TOP TO RESTART ↑" }
+        }
+      } 
+    });
+    console.log('[Seed] Profile updated with full calling card, navigation, and section HUDs.');
   }
 
   // 2. Projects

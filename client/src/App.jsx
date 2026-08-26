@@ -1,5 +1,6 @@
 import React from 'react';
 import './styles/app.css';
+import './styles/responsive.css';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { Header } from './components/nav/Header';
 import { NavigationTransition } from './components/nav/NavHookLayer';

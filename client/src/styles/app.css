@@ -4,6 +4,7 @@
 @import './typography.css';
 @import './materials.css';
 @import './layout.css';
+@import './responsive.css';
 
 /* =========================================================================
    PHYSICAL PAPER TEAR — NAVIGATION TRANSITION
@@ -1836,23 +1837,65 @@
 
 /* Right Column: Physical Bone Paper Reading Folio Sheet */
 .writing-folio-dock {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
+  perspective: 1000px;
+}
+
+/* Stacked Underlay Shadow Sheets (Desktop & Mobile) */
+.deck-underlay {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.underlay-second {
+  background-color: #ded3be;
+  border: 1px solid #c8bca5;
+  transform: rotate(-2.4deg) translate(-10px, 16px);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+  opacity: 0.65;
+}
+
+.underlay-first {
+  background-color: #ede6d6;
+  border: 1px solid #dacfb8;
+  transform: rotate(2.6deg) translate(10px, 10px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  z-index: 5;
+  opacity: 0.85;
+}
+
+.writing-folio-dock:hover .underlay-first {
+  transform: rotate(3.4deg) translate(14px, 12px);
+}
+
+.writing-folio-dock:hover .underlay-second {
+  transform: rotate(-3.2deg) translate(-14px, 20px);
 }
 
 .writing-bone-folio-sheet {
+  position: relative;
+  z-index: 10;
   width: 100%;
   background-color: #fbf9f4;
   color: #111113;
   padding: clamp(1.8rem, 2.8vw, 2.5rem);
   border-radius: 6px;
-  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   border: 1px solid #ded3be;
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
+  transition: box-shadow 0.3s ease;
 }
 
 .folio-header-strip {
@@ -1910,6 +1953,55 @@
   padding-top: 0.85rem;
   border-top: 1px solid rgba(0, 0, 0, 0.1);
   margin-top: 0.35rem;
+}
+
+.writing-stepper-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 5px;
+  padding: 3px 6px;
+}
+
+.writing-step-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: transparent;
+  border: none;
+  color: #111113;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background 0.15s ease;
+}
+
+.writing-step-btn:hover,
+.writing-step-btn:active {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.writing-step-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #333338;
+  padding: 0 4px;
+  user-select: none;
+}
+
+.folio-idx-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #55555d;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 1px 6px;
+  border-radius: 3px;
 }
 
 @media (max-width: 1024px) {
@@ -2767,8 +2859,17 @@
 }
 
 @keyframes pulse-dot {
-  0%, 100% { opacity: 0.3; transform: scale(0.85); }
-  50% { opacity: 1; transform: scale(1.15); }
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
 }
 
 .loader-offline-skip-btn {

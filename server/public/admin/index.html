@@ -897,9 +897,9 @@
       }
     }
 
-    // --- Tab 1: Comprehensive Profile & Identity Editor ---
+    // --- Tab 1: Comprehensive Profile & Global Content Editor ---
     async function renderProfileTab(container) {
-      container.innerHTML = '<p>Loading full profile...</p>';
+      container.innerHTML = '<p>Loading full profile and site content...</p>';
       const res = await apiFetch(`${API_BASE}/profile`);
       const json = await res.json();
       const p = json.data || {};
@@ -909,51 +909,116 @@
       const about = p.about || {};
       const tenets = about.tenets || [];
       const contact = p.contact || {};
+      const card = contact.callingCard || {};
+      const secs = p.sections || {};
       const socials = contact.socials || [];
 
+      const nav = p.navigation || [];
       const github = socials.find(s => s.label?.toLowerCase() === 'github')?.url || '';
       const linkedin = socials.find(s => s.label?.toLowerCase() === 'linkedin')?.url || '';
 
+      const getNavLabel = (idx, fallback) => {
+        const item = nav.find(n => n.index === idx);
+        return item?.label || fallback;
+      };
+
       container.innerHTML = `
-        <div style="max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem;">
+        <div style="max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; padding-bottom: 3rem;">
           
           <!-- 1. General Identity -->
           <div class="cms-section-card">
-            <h3 class="section-card-title">1. Primary Developer Identity</h3>
-            <p class="section-card-desc">Personal branding, name, contact point, and global availability status</p>
+            <h3 class="section-card-title">1. Primary Developer Identity & Coordinates</h3>
+            <p class="section-card-desc">Personal branding, designation, location, email, and live availability line</p>
             
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">Full Name</label>
-                <input type="text" id="prof_name" class="form-input" value="${p.name || ''}" required />
+                <input type="text" id="prof_name" class="form-input" value="${p.name || 'Vana Karthik'}" required />
               </div>
               <div class="form-group">
                 <label class="form-label">Primary Email</label>
-                <input type="email" id="prof_email" class="form-input" value="${p.email || contact.email || ''}" required />
+                <input type="email" id="prof_email" class="form-input" value="${p.email || contact.email || 'vkarthik4321@gmail.com'}" required />
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">Role Title / Designation</label>
-                <input type="text" id="prof_title" class="form-input" value="${p.title || ''}" />
+                <input type="text" id="prof_title" class="form-input" value="${p.title || 'NIT Raipur Undergraduate'}" />
               </div>
               <div class="form-group">
                 <label class="form-label">Location / Base</label>
-                <input type="text" id="prof_location" class="form-input" value="${p.location || ''}" />
+                <input type="text" id="prof_location" class="form-input" value="${p.location || 'Srikakulam, Andhra Pradesh, India'}" />
               </div>
             </div>
 
             <div class="form-group">
-              <label class="form-label">Availability / Status Line</label>
-              <input type="text" id="prof_availability" class="form-input" value="${p.availability || ''}" />
+              <label class="form-label">Live Availability / Status Line (Hero green dot indicator)</label>
+              <input type="text" id="prof_availability" class="form-input" value="${p.availability || 'Open for internships / opportunities'}" />
+            </div>
+          </div>
+
+          <!-- 1.5. Header Brand & Navigation Bar Control -->
+          <div class="cms-section-card">
+            <h3 class="section-card-title">1.5. Header Brand & Navigation Links</h3>
+            <p class="section-card-desc">Control top-left brand mark edition year and custom labels for all 8 navbar links (Desktop pill & Mobile slide menu)</p>
+
+            <div class="form-group">
+              <label class="form-label">Brand Edition / Year (Top Left: Name / Year)</label>
+              <input type="text" id="prof_brand_year" class="form-input" value="${p.brandYear || '2026'}" />
+            </div>
+
+            <h4 style="font-family: var(--font-display); font-size: 0.96rem; margin: 1.25rem 0 0.75rem;">Navigation Bar Link Labels</h4>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">01 Link Label (#intro)</label>
+                <input type="text" id="nav_label_1" class="form-input" value="${getNavLabel('01', 'Intro')}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">02 Link Label (#about)</label>
+                <input type="text" id="nav_label_2" class="form-input" value="${getNavLabel('02', 'About')}" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">03 Link Label (#work)</label>
+                <input type="text" id="nav_label_3" class="form-input" value="${getNavLabel('03', 'Work')}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">04 Link Label (#experience)</label>
+                <input type="text" id="nav_label_4" class="form-input" value="${getNavLabel('04', 'Experience')}" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">05 Link Label (#practice)</label>
+                <input type="text" id="nav_label_5" class="form-input" value="${getNavLabel('05', 'Skills')}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">06 Link Label (#lab)</label>
+                <input type="text" id="nav_label_6" class="form-input" value="${getNavLabel('06', 'Lab')}" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">07 Link Label (#writing)</label>
+                <input type="text" id="nav_label_7" class="form-input" value="${getNavLabel('07', 'Writing')}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">08 Link Label (#contact)</label>
+                <input type="text" id="nav_label_8" class="form-input" value="${getNavLabel('08', 'Contact')}" />
+              </div>
             </div>
           </div>
 
           <!-- 2. Hero Monograph Statements (Kinetic Typography) -->
           <div class="cms-section-card">
-            <h3 class="section-card-title">2. Hero Kinetic Typography & Statements</h3>
-            <p class="section-card-desc">The 4 oversized kinetic text rows on the homepage hero section</p>
+            <h3 class="section-card-title">2. Hero Section & Kinetic Statements</h3>
+            <p class="section-card-desc">The 4 kinetic text rows, tagline, portrait plate, and glass badge</p>
 
             <div class="form-row">
               <div class="form-group">
@@ -980,17 +1045,17 @@
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">Hero Tagline</label>
-                <input type="text" id="hero_tagline" class="form-input" value="${hero.tagline || ''}" />
+                <input type="text" id="hero_tagline" class="form-input" value="${hero.tagline || 'Personal Monograph & Selected Works'}" />
               </div>
               <div class="form-group">
-                <label class="form-label">Hero Portrait Image URL (ImageKit)</label>
-                <input type="text" id="hero_portrait_url" class="form-input" value="${hero.portrait?.url || ''}" />
+                <label class="form-label">Hero Portrait Image URL</label>
+                <input type="text" id="hero_portrait_url" class="form-input" value="${hero.portrait?.url || '/karthik_portrait.jpg'}" />
               </div>
             </div>
 
             <div class="form-group">
               <label class="form-label">Hero Subtext Bio</label>
-              <textarea id="hero_subtext" class="form-textarea">${hero.subtext || ''}</textarea>
+              <textarea id="hero_subtext" class="form-textarea">${hero.subtext || 'Computer Science undergraduate building software, experimenting with real-time systems, and learning from every project.'}</textarea>
             </div>
           </div>
 
@@ -1005,13 +1070,13 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label">About Lead Statement</label>
-              <input type="text" id="about_lead" class="form-input" value="${about.lead || ''}" />
+              <label class="form-label">About Lead Quote</label>
+              <input type="text" id="about_lead" class="form-input" value="${about.lead || 'I like building things, figuring out how they work, and making things easier for people.'}" />
             </div>
 
             <div class="form-group">
               <label class="form-label">About Narrative Paragraphs (Full Story)</label>
-              <textarea id="about_paragraphs" class="form-textarea" style="min-height: 110px;">${(about.paragraphs || []).join('\n\n')}</textarea>
+              <textarea id="about_paragraphs" class="form-textarea" style="min-height: 100px;">${(about.paragraphs || ['Rather than just reading theory, I learn by building software from scratch. When something breaks or a bug shows up, I get curious about why it happened. Most of the time, fixing the problem teaches me something new.']).join('\n\n')}</textarea>
             </div>
 
             <h4 style="font-family: var(--font-display); font-size: 0.96rem; margin: 1.25rem 0 0.75rem;">Core Guiding Principles (01, 02, 03)</h4>
@@ -1023,7 +1088,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label">Principle 01 Description</label>
-                <input type="text" id="tenet_1_desc" class="form-input" value="${tenets[0]?.description || ''}" />
+                <input type="text" id="tenet_1_desc" class="form-input" value="${tenets[0]?.description || 'I understand things better when I build them. I learn by trying things, running into problems, and figuring out how to fix them.'}" />
               </div>
             </div>
 
@@ -1034,7 +1099,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label">Principle 02 Description</label>
-                <input type="text" id="tenet_2_desc" class="form-input" value="${tenets[1]?.description || ''}" />
+                <input type="text" id="tenet_2_desc" class="form-input" value="${tenets[1]?.description || 'Software feels good when someone actually uses what I built and likes it. Their feedback gives me something new to learn and improve.'}" />
               </div>
             </div>
 
@@ -1045,15 +1110,77 @@
               </div>
               <div class="form-group">
                 <label class="form-label">Principle 03 Description</label>
-                <input type="text" id="tenet_3_desc" class="form-input" value="${tenets[2]?.description || ''}" />
+                <input type="text" id="tenet_3_desc" class="form-input" value="${tenets[2]?.description || 'I like finding problems that make things harder than they need to be, then building something that makes them simpler.'}" />
               </div>
             </div>
           </div>
 
-          <!-- 4. Social Links & Colophon -->
+          <!-- 4. The Last Desk: Contact Scene, Notes Log & Calling Card -->
           <div class="cms-section-card">
-            <h3 class="section-card-title">4. Social Networks & Colophon</h3>
-            <p class="section-card-desc">External profile links and footer typography credits</p>
+            <h3 class="section-card-title">4. The Last Desk — Contact Workspace, Notes Log & Calling Card</h3>
+            <p class="section-card-desc">Full control over contact headlines, handwritten callout, physical working notes scrap, and studio calling card</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Contact Main Heading</label>
+                <input type="text" id="contact_heading" class="form-input" value="${contact.heading || 'Have a problem? Give me one.'}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Handwritten Callout Text (Cursive)</label>
+                <input type="text" id="contact_handwritten" class="form-input" value="${contact.handwrittenNote || 'drop me a line'}" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Contact Lead Prose / Subtext</label>
+              <textarea id="contact_subtext" class="form-textarea" style="min-height: 70px;">${contact.subtext || 'Whether you have an interesting challenge to solve, want to collaborate on a project, or just want to say hi—drop me an email.'}</textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Working Notes / Log Paper Scrap (Object 1 on desk)</label>
+              <textarea id="contact_notes_log" class="form-textarea" style="min-height: 85px;" placeholder="Enter notes log lines...">${contact.notesLog || '• Auction timers synced\n• FAISS embeddings verified\n• learn by building'}</textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Working Notes Header Tag</label>
+                <input type="text" id="contact_notes_tag" class="form-input" value="${contact.notesTag || 'NOTES // LOG'}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Footer Colophon Text</label>
+                <input type="text" id="contact_colophon" class="form-input" value="${contact.colophon || 'Designed as an editorial monograph. Crafted with React, GSAP, and Custom CSS.'}" />
+              </div>
+            </div>
+
+            <h4 style="font-family: var(--font-display); font-size: 0.96rem; margin: 1.25rem 0 0.75rem;">Tactile Paper Calling Card (Object 5 on desk)</h4>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Card Tag</label>
+                <input type="text" id="card_tag" class="form-input" value="${card.tag || 'STUDIO DISPATCH'}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Card Year</label>
+                <input type="text" id="card_year" class="form-input" value="${card.year || '2026'}" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Card Role Title</label>
+                <input type="text" id="card_role" class="form-input" value="${card.role || 'Design & Systems'}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Card Direct Line</label>
+                <input type="text" id="card_direct" class="form-input" value="${card.direct || 'Direct Inquiry Line'}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Card Action Button</label>
+                <input type="text" id="card_button" class="form-input" value="${card.buttonText || 'Mail Dispatch'}" />
+              </div>
+            </div>
+
+            <h4 style="font-family: var(--font-display); font-size: 0.96rem; margin: 1.25rem 0 0.75rem;">Social Media Coordinates & Footer Note</h4>
 
             <div class="form-row">
               <div class="form-group">
@@ -1062,14 +1189,195 @@
               </div>
               <div class="form-group">
                 <label class="form-label">LinkedIn Profile URL</label>
-                <input type="text" id="prof_linkedin" class="form-input" value="${linkedin || 'https://www.linkedin.com/in/vana-karthik-36aa25290/'}" />
+                <input type="text" id="prof_linkedin" class="form-input" value="${linkedin || 'https://www.linkedin.com/in/vana-karthik-36aa25290'}" />
               </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label">Footer Colophon Text</label>
-              <input type="text" id="contact_colophon" class="form-input" value="${contact.colophon || 'Typeset in Syne & Newsreader. Built on dynamic physical material physics.'}" />
+            <div class="form-group" style="margin-top: 0.75rem;">
+              <label class="form-label">Footer Note below Socials (Colophon)</label>
+              <input type="text" id="contact_colophon" class="form-input" value="${contact.colophon || 'Follow me on these platforms for updates, projects, and insights.'}" />
             </div>
+          </div>
+
+          <!-- 5. Master Section Headers, Categories & Footers Customizer -->
+          <div class="cms-section-card">
+            <h3 class="section-card-title">5. Master Section Headers, Categories & Footers</h3>
+            <p class="section-card-desc">Complete granular control over the top index HUD, category subtitle, bottom track text, and hint prompts for all 8 portfolio scenes</p>
+
+            <!-- 01 Intro -->
+            <div style="background: rgba(28,27,24,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+              <h4 style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; margin-bottom: 0.6rem;">SCENE 01: INTRO / MONOGRAPH ENTRANCE</h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Top Glass Badge Header</label>
+                  <input type="text" id="sec_intro_header" class="form-input" value="${secs.intro?.header || 'ARCHIVE'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bottom HUD Footer</label>
+                  <input type="text" id="sec_intro_footer" class="form-input" value="${secs.intro?.footer || '01 // MONOGRAPH ENTRANCE'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bottom Scroll Hint</label>
+                  <input type="text" id="sec_intro_hint" class="form-input" value="${secs.intro?.hint || 'SCROLL TO UNFURL SCENE 02 ↓'}" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 02 About -->
+            <div style="background: rgba(28,27,24,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+              <h4 style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; margin-bottom: 0.6rem;">SCENE 02: ABOUT & PERSPECTIVE</h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Header Index & Name</label>
+                  <input type="text" id="sec_about_header" class="form-input" value="${secs.about?.header || 'PERSPECTIVE'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Category Subtitle</label>
+                  <input type="text" id="sec_about_category" class="form-input" value="${secs.about?.category || 'PHILOSOPHY & CRAFT'}" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 03 Works -->
+            <div style="background: rgba(28,27,24,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+              <h4 style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; margin-bottom: 0.6rem;">SCENE 03: SELECTED WORKS</h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Header Name</label>
+                  <input type="text" id="sec_work_header" class="form-input" value="${secs.work?.header || 'SELECTED WORKS'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Category Subtitle</label>
+                  <input type="text" id="sec_work_category" class="form-input" value="${secs.work?.category || 'FEATURED MONOGRAPH'}" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 04 Experience -->
+            <div style="background: rgba(28,27,24,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+              <h4 style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; margin-bottom: 0.6rem;">SCENE 04: CAREER CHRONOLOGY</h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Header Name</label>
+                  <input type="text" id="sec_exp_header" class="form-input" value="${secs.experience?.header || 'CAREER CHRONOLOGY'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Category Subtitle</label>
+                  <input type="text" id="sec_exp_category" class="form-input" value="${secs.experience?.category || 'CHRONOLOGY DIAL'}" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 05 Practices -->
+            <div style="background: rgba(28,27,24,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+              <h4 style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; margin-bottom: 0.6rem;">SCENE 05: PRACTICES & DISCIPLINES</h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Header Name</label>
+                  <input type="text" id="sec_practice_header" class="form-input" value="${secs.practice?.header || 'PRACTICES & DISCIPLINES'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Category Subtitle</label>
+                  <input type="text" id="sec_practice_category" class="form-input" value="${secs.practice?.category || 'TYPE SPECIMENS // DESK SURFACE'}" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Bottom Track Footer</label>
+                  <input type="text" id="sec_practice_footer" class="form-input" value="${secs.practice?.footer || 'CURATED ARTIFACTS'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bottom Inspection Hint</label>
+                  <input type="text" id="sec_practice_hint" class="form-input" value="${secs.practice?.hint || 'HOVER SPECIMEN TO REVEAL TECHNICAL SPECIFICATION ↓'}" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 06 Lab -->
+            <div style="background: rgba(28,27,24,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+              <h4 style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; margin-bottom: 0.6rem;">SCENE 06: LAB & VISUAL STUDIES</h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Header Name</label>
+                  <input type="text" id="sec_lab_header" class="form-input" value="${secs.lab?.header || 'LAB & VISUAL STUDIES'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Category Subtitle</label>
+                  <input type="text" id="sec_lab_category" class="form-input" value="${secs.lab?.category || 'ARCHIVAL NOTEBOOK VOLUMES'}" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Bottom Track Footer</label>
+                  <input type="text" id="sec_lab_footer" class="form-input" value="${secs.lab?.footer || 'PHYSICAL ARCHIVE'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bottom Inspection Hint</label>
+                  <input type="text" id="sec_lab_hint" class="form-input" value="${secs.lab?.hint || 'HOVER OR CLICK ANY VOLUME TO INSPECT ↓'}" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 07 Writing -->
+            <div style="background: rgba(28,27,24,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+              <h4 style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; margin-bottom: 0.6rem;">SCENE 07: WRITING & NOTES</h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Header Name</label>
+                  <input type="text" id="sec_writing_header" class="form-input" value="${secs.writing?.header || 'WRITING & NOTES'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Category Subtitle</label>
+                  <input type="text" id="sec_writing_category" class="form-input" value="${secs.writing?.category || 'LOOSE EDITORIAL SHEETS'}" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Broadsheet Section Title</label>
+                  <input type="text" id="sec_writing_title" class="form-input" value="${secs.writing?.title || 'Writing & Notes'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Broadsheet Lead Description</label>
+                  <input type="text" id="sec_writing_lead" class="form-input" value="${secs.writing?.lead || 'Notes on systems, interfaces, experiments, and things I learned while building them.'}" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Bottom Track Footer</label>
+                  <input type="text" id="sec_writing_footer" class="form-input" value="${secs.writing?.footer || 'EDITORIAL ESSAYS'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bottom Inspection Hint</label>
+                  <input type="text" id="sec_writing_hint" class="form-input" value="${secs.writing?.hint || 'HOVER ANY ARTICLE TO INSPECT FOLIO ↓'}" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 08 Contact -->
+            <div style="background: rgba(28,27,24,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1rem;">
+              <h4 style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; margin-bottom: 0.6rem;">SCENE 08: CONCLUSION / THE LAST DESK</h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Header Name</label>
+                  <input type="text" id="sec_contact_header" class="form-input" value="${secs.contact?.header || 'CONCLUSION'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Category Subtitle</label>
+                  <input type="text" id="sec_contact_category" class="form-input" value="${secs.contact?.category || 'THE LAST DESK // PHYSICAL WORKSPACE'}" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Bottom Track Footer</label>
+                  <input type="text" id="sec_contact_footer" class="form-input" value="${secs.contact?.footer || 'END OF MONOGRAPH // THE LAST DESK'}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bottom Restart Hint</label>
+                  <input type="text" id="sec_contact_hint" class="form-input" value="${secs.contact?.hint || 'SCROLL TOP TO RESTART ↑'}" />
+                </div>
+              </div>
+            </div>
+
           </div>
 
         </div>
@@ -1086,7 +1394,18 @@
         title: document.getElementById('prof_title').value,
         location: document.getElementById('prof_location').value,
         availability: document.getElementById('prof_availability').value,
+        brandYear: document.getElementById('prof_brand_year').value,
         email: email,
+        navigation: [
+          { index: "01", label: document.getElementById('nav_label_1').value, target: "#intro" },
+          { index: "02", label: document.getElementById('nav_label_2').value, target: "#about" },
+          { index: "03", label: document.getElementById('nav_label_3').value, target: "#work" },
+          { index: "04", label: document.getElementById('nav_label_4').value, target: "#experience" },
+          { index: "05", label: document.getElementById('nav_label_5').value, target: "#practice" },
+          { index: "06", label: document.getElementById('nav_label_6').value, target: "#lab" },
+          { index: "07", label: document.getElementById('nav_label_7').value, target: "#writing" },
+          { index: "08", label: document.getElementById('nav_label_8').value, target: "#contact" }
+        ],
         hero: {
           statementTop: document.getElementById('hero_statementTop').value,
           statementMid: document.getElementById('hero_statementMid').value,
@@ -1101,6 +1420,7 @@
           }
         },
         about: {
+          index: "02",
           heading: document.getElementById('about_heading').value,
           lead: document.getElementById('about_lead').value,
           paragraphs: document.getElementById('about_paragraphs').value.split('\n\n').filter(Boolean),
@@ -1111,23 +1431,89 @@
           ]
         },
         contact: {
+          index: "08",
+          heading: document.getElementById('contact_heading').value,
+          subtext: document.getElementById('contact_subtext').value,
           email: email,
+          handwrittenNote: document.getElementById('contact_handwritten').value,
+          notesLog: document.getElementById('contact_notes_log').value,
+          notesTag: document.getElementById('contact_notes_tag').value,
           colophon: document.getElementById('contact_colophon').value,
+          callingCard: {
+            tag: document.getElementById('card_tag').value,
+            year: document.getElementById('card_year').value,
+            role: document.getElementById('card_role').value,
+            direct: document.getElementById('card_direct').value,
+            buttonText: document.getElementById('card_button').value
+          },
           socials: [
             { label: "GitHub", handle: "Karthik7-hub", url: githubUrl },
             { label: "LinkedIn", handle: "vana-karthik", url: linkedinUrl }
           ]
+        },
+        sections: {
+          intro: {
+            index: "01",
+            header: document.getElementById('sec_intro_header').value,
+            footer: document.getElementById('sec_intro_footer').value,
+            hint: document.getElementById('sec_intro_hint').value
+          },
+          about: {
+            index: "02",
+            header: document.getElementById('sec_about_header').value,
+            category: document.getElementById('sec_about_category').value
+          },
+          work: {
+            index: "03",
+            header: document.getElementById('sec_work_header').value,
+            category: document.getElementById('sec_work_category').value
+          },
+          experience: {
+            index: "04",
+            header: document.getElementById('sec_exp_header').value,
+            category: document.getElementById('sec_exp_category').value
+          },
+          practice: {
+            index: "05",
+            header: document.getElementById('sec_practice_header').value,
+            category: document.getElementById('sec_practice_category').value,
+            footer: document.getElementById('sec_practice_footer').value,
+            hint: document.getElementById('sec_practice_hint').value
+          },
+          lab: {
+            index: "06",
+            header: document.getElementById('sec_lab_header').value,
+            category: document.getElementById('sec_lab_category').value,
+            footer: document.getElementById('sec_lab_footer').value,
+            hint: document.getElementById('sec_lab_hint').value
+          },
+          writing: {
+            index: "07",
+            header: document.getElementById('sec_writing_header').value,
+            category: document.getElementById('sec_writing_category').value,
+            title: document.getElementById('sec_writing_title').value,
+            lead: document.getElementById('sec_writing_lead').value,
+            footer: document.getElementById('sec_writing_footer').value,
+            hint: document.getElementById('sec_writing_hint').value
+          },
+          contact: {
+            index: "08",
+            header: document.getElementById('sec_contact_header').value,
+            category: document.getElementById('sec_contact_category').value,
+            footer: document.getElementById('sec_contact_footer').value,
+            hint: document.getElementById('sec_contact_hint').value
+          }
         }
       };
 
-      showToast('Saving profile to database...');
+      showToast('Saving profile and full site content...');
       const res = await apiFetch(`${API_BASE}/profile`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
       if (res.ok) {
-        showToast('Profile and Hero synchronized successfully');
+        showToast('Full Profile, Contact & Section HUDs synchronized');
       } else {
         showToast('Error saving profile');
       }

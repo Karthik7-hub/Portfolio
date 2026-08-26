@@ -8,7 +8,7 @@ import { ChronologyWheel } from '../components/materials/ChronologyWheel';
 gsap.registerPlugin(ScrollTrigger);
 
 export const ExperienceStage = () => {
-  const { experience } = usePortfolio();
+  const { experience, profile } = usePortfolio();
   const containerRef = useRef(null);
   const wheelRef = useRef(null);
   const m1Ref = useRef(null);
@@ -34,23 +34,24 @@ export const ExperienceStage = () => {
   const [activeYear, setActiveYear] = useState(year1);
 
   useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      // Set explicit initial visibility
+    const mm = gsap.matchMedia(containerRef);
+
+    // Desktop (> 900px): Signature Pinned Chronology Wheel GSAP Timeline
+    mm.add('(min-width: 901px)', () => {
       gsap.set(m1Ref.current, { opacity: 1, y: 0, autoAlpha: 1 });
       gsap.set(m2Ref.current, { opacity: 0, y: 30, autoAlpha: 0 });
       gsap.set(m3Ref.current, { opacity: 0, y: 30, autoAlpha: 0 });
       gsap.set(wheelRef.current, { rotation: 0 });
 
-      // Master fluid pinned GSAP timeline with auto-positioner snap
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
           start: 'top top',
           end: '+=1900',
           pin: true,
-          scrub: 0.9, // Buttery smooth momentum damping
+          scrub: 0.9,
           snap: {
-            snapTo: [0, 0.5, 1], // Smoothly auto-positions to 2023 (0), 2024 (0.5), or 2026 (1.0)
+            snapTo: [0, 0.5, 1],
             duration: { min: 0.3, max: 0.65 },
             delay: 0.08,
             ease: 'power2.out',
@@ -71,83 +72,29 @@ export const ExperienceStage = () => {
         },
       });
 
-      // -----------------------------------------------------------------------
-      // STAGE 1: 0.0 -> 1.0 (Scroll 0% to 50%) -> Year 1 (2023) to Year 2 (2024)
-      // -----------------------------------------------------------------------
-      
-      // Wheel rotates from 0deg to 120deg smoothly
-      tl.to(
-        wheelRef.current,
-        {
-          rotation: 120,
-          duration: 1.0,
-          ease: 'none',
-        },
-        0
-      );
+      // STAGE 1: 0.0 -> 1.0 (2023 -> 2024)
+      tl.to(wheelRef.current, { rotation: 120, duration: 1.0, ease: 'none' }, 0);
+      tl.to(m1Ref.current, { opacity: 0, y: -25, scale: 0.96, autoAlpha: 0, duration: 0.45, ease: 'power2.inOut' }, 0.05);
+      tl.fromTo(m2Ref.current, { opacity: 0, y: 30, scale: 0.96, autoAlpha: 0 }, { opacity: 1, y: 0, scale: 1, autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, 0.45);
 
-      // Card 1 fades out cleanly before Card 2 settles
-      tl.to(
-        m1Ref.current,
-        {
-          opacity: 0,
-          y: -25,
-          scale: 0.96,
-          autoAlpha: 0,
-          duration: 0.45,
-          ease: 'power2.inOut',
-        },
-        0.05
-      );
+      // STAGE 2: 1.0 -> 2.0 (2024 -> 2026)
+      tl.to(wheelRef.current, { rotation: 240, duration: 1.0, ease: 'none' }, 1.0);
+      tl.to(m2Ref.current, { opacity: 0, y: -25, scale: 0.96, autoAlpha: 0, duration: 0.45, ease: 'power2.inOut' }, 1.05);
+      tl.fromTo(m3Ref.current, { opacity: 0, y: 30, scale: 0.96, autoAlpha: 0 }, { opacity: 1, y: 0, scale: 1, autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, 1.45);
+    });
 
-      // Card 2 enters smoothly and reaches 100% focus at 50% scroll
-      tl.fromTo(
-        m2Ref.current,
-        { opacity: 0, y: 30, scale: 0.96, autoAlpha: 0 },
-        { opacity: 1, y: 0, scale: 1, autoAlpha: 1, duration: 0.45, ease: 'power2.out' },
-        0.45
-      );
+    // Tablet & Mobile (<= 900px): Seamless unpinned vertical chronological timeline
+    mm.add('(max-width: 900px)', () => {
+      gsap.set([m1Ref.current, m2Ref.current, m3Ref.current], {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        autoAlpha: 1,
+        clearProps: 'all'
+      });
+    });
 
-      // -----------------------------------------------------------------------
-      // STAGE 2: 1.0 -> 2.0 (Scroll 50% to 100%) -> Year 2 (2024) to Year 3 (2026)
-      // -----------------------------------------------------------------------
-
-      // Wheel rotates from 120deg to 240deg across second half
-      tl.to(
-        wheelRef.current,
-        {
-          rotation: 240,
-          duration: 1.0,
-          ease: 'none',
-        },
-        1.0
-      );
-
-      // Card 2 fades out cleanly
-      tl.to(
-        m2Ref.current,
-        {
-          opacity: 0,
-          y: -25,
-          scale: 0.96,
-          autoAlpha: 0,
-          duration: 0.45,
-          ease: 'power2.inOut',
-        },
-        1.05
-      );
-
-      // Card 3 enters smoothly and reaches 100% focus
-      tl.fromTo(
-        m3Ref.current,
-        { opacity: 0, y: 30, scale: 0.96, autoAlpha: 0 },
-        { opacity: 1, y: 0, scale: 1, autoAlpha: 1, duration: 0.45, ease: 'power2.out' },
-        1.45
-      );
-
-    }, containerRef);
-
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [year1, year2, year3]);
 
   return (
@@ -156,9 +103,11 @@ export const ExperienceStage = () => {
       {/* Top Scene Header HUD */}
       <div className="content-constrained" style={{ width: '100%', zIndex: 30 }}>
         <div className="scene-header" style={{ marginBottom: 0 }}>
-          <span className="scene-index">{experience?.index || "04"} / CAREER CHRONOLOGY</span>
+          <span className="scene-index">
+            {profile?.sections?.experience?.index || experience?.index || "04"} / {profile?.sections?.experience?.header || "CAREER CHRONOLOGY"}
+          </span>
           <span className="scene-category">
-            CHRONOLOGY DIAL // {activeYear} ACTIVE
+            {profile?.sections?.experience?.category || "CHRONOLOGY DIAL"} // {activeYear} ACTIVE
           </span>
         </div>
       </div>
@@ -187,7 +136,7 @@ export const ExperienceStage = () => {
             <div className="milestone-year-badge">{year1}</div>
             <PaperSheet variant="bone" className="milestone-card-inner">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span className="index-label" style={{ color: '#55555d' }}>ACADEMIC & CORE INITIATIVE</span>
+                <span className="index-label" style={{ color: '#55555d' }}>{role1.category || 'ACADEMIC & CORE INITIATIVE'}</span>
                 <span className="caption-text" style={{ color: '#55555d' }}>{role1.location || 'Raipur, Chhattisgarh'}</span>
               </div>
 
@@ -230,7 +179,7 @@ export const ExperienceStage = () => {
             <div className="milestone-year-badge">{year2}</div>
             <PaperSheet variant="bone" className="milestone-card-inner">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span className="index-label" style={{ color: '#55555d' }}>ALGORITHMIC PROBLEM SOLVING</span>
+                <span className="index-label" style={{ color: '#55555d' }}>{role2.category || 'ALGORITHMIC PROBLEM SOLVING'}</span>
                 <span className="caption-text" style={{ color: '#55555d' }}>{role2.location || 'Online Contests'}</span>
               </div>
 
@@ -273,7 +222,7 @@ export const ExperienceStage = () => {
             <div className="milestone-year-badge">{year3}</div>
             <PaperSheet variant="bone" className="milestone-card-inner">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span className="index-label" style={{ color: '#55555d' }}>LEADERSHIP & OPERATIONS</span>
+                <span className="index-label" style={{ color: '#55555d' }}>{role3.category || 'LEADERSHIP & OPERATIONS'}</span>
                 <span className="caption-text" style={{ color: '#55555d' }}>{role3.location || 'Raipur, Chhattisgarh'}</span>
               </div>
 
@@ -318,8 +267,8 @@ export const ExperienceStage = () => {
       {/* Bottom Track HUD */}
       <div className="content-constrained" style={{ width: '100%', zIndex: 30 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-subtle)', paddingTop: '0.5rem' }}>
-          <span className="caption-text">ROTARY CHRONOLOGY DIAL</span>
-          <span className="caption-text">CONTINUOUS SCRUB TRACK ↓</span>
+          <span className="caption-text">{profile?.sections?.experience?.footer || 'ROTARY CHRONOLOGY DIAL'}</span>
+          <span className="caption-text">{profile?.sections?.experience?.hint || 'CONTINUOUS SCRUB TRACK ↓'}</span>
         </div>
       </div>
 
