@@ -143,32 +143,28 @@
 /* =========================================================================
    PINNED SCENE STAGE (SCENE 01: INTRO → SCENE 02: ABOUT TRANSFORMATION)
    ========================================================================= */
-.intro-stage-section {
+.intro-about-stage {
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 1600px;
+  overflow: visible;
+  background-color: var(--color-canvas);
+  z-index: 25;
+  box-sizing: border-box;
+}
+
+.intro-about-visual-composition {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: visible;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: clamp(4.5rem, 8vh, 6rem) var(--container-padding) clamp(1.25rem, 2.5vh, 2rem);
   box-sizing: border-box;
-  overflow: hidden;
-  background-color: var(--color-canvas);
-  z-index: 10;
-}
-
-.about-stage-section {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  padding: clamp(4rem, 8vh, 6rem) var(--container-padding);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  background-color: var(--color-canvas);
-  z-index: 10;
+  z-index: 25;
+  will-change: transform;
 }
 
 .pinned-stage-viewport {
@@ -315,19 +311,22 @@
 
 /* --- About Paper Sheet Layer --- */
 .about-paper-layer {
-  position: relative;
-  width: 100%;
-  max-width: var(--container-max);
-  margin: 0 auto;
-  z-index: 20;
+  position: absolute;
+  top: clamp(5rem, 9vh, 6.5rem);
+  bottom: clamp(1.5rem, 3vh, 2.5rem);
+  right: clamp(1.5rem, 4vw, 4rem);
+  width: clamp(340px, 76vw, 1160px);
+  max-width: 92vw;
+  z-index: 50;
   border-radius: 8px;
-  will-change: transform, opacity;
+  will-change: transform, box-shadow;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: clamp(2rem, 4.5vw, 4rem);
   box-sizing: border-box;
   box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
 }
 
 .about-paper-content {
@@ -368,31 +367,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-}
-
-/* Responsive Rules for Stage */
-@media (max-width: 1024px) {
-
-  .intro-grid-viewport,
-  .about-stage-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .about-paper-layer {
-    left: 4vw;
-    right: 4vw;
-    width: auto;
-    max-width: none;
-    top: 4vh;
-    bottom: 4vh;
-    padding: 2rem;
-    overflow-y: auto;
-  }
-
-  .intro-photo-container {
-    height: 300px;
-  }
 }
 
 .intro-typography {
@@ -494,7 +468,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(3.2rem, 5.5vh, 4.5rem) var(--container-padding) clamp(1rem, 2vh, 1.75rem);
+  padding: clamp(5rem, 9vh, 7rem) var(--container-padding) clamp(1rem, 2vh, 1.75rem);
   box-sizing: border-box;
 }
 
@@ -859,11 +833,11 @@
 .experience-wheel-stage {
   position: relative;
   width: 100%;
-  min-height: auto;
+  height: 1600px;
   overflow: visible;
   background-color: var(--color-canvas);
   z-index: 16;
-  padding: clamp(3rem, 5vh, 4rem) var(--container-padding);
+  padding: clamp(3rem, 6vh, 5rem) var(--container-padding) 0;
   box-sizing: border-box;
 }
 
@@ -875,7 +849,7 @@
   align-items: center;
   width: 100%;
   max-width: var(--container-max);
-  margin: 1rem auto;
+  margin: 0 auto;
   z-index: 10;
 }
 
@@ -894,11 +868,11 @@
 
 .chronology-wheel-container {
   position: absolute;
-  left: -550px;
-  top: 50%;
+  top: 54%;
   transform: translateY(-50%);
-  width: clamp(1000px, 72vw, 1240px);
-  height: clamp(1000px, 72vw, 1240px);
+  left: max(-470px, -25vw);
+  width: clamp(520px, 56vw, 1060px);
+  height: clamp(520px, 56vw, 1060px);
   pointer-events: none;
 }
 

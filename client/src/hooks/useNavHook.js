@@ -29,8 +29,8 @@ export const useNavHook = () => {
     if (target === '#intro') return 0;
 
     if (target === '#about') {
-      const trigger = ScrollTrigger.getById('intro-about-trigger');
-      return trigger ? trigger.end : 1400;
+      const trigger = ScrollTrigger.getById('intro-about-trigger') || ScrollTrigger.getById('intro-about-trigger-mobile');
+      return trigger ? Math.round(trigger.start + 850) : 850;
     }
 
     const element = document.querySelector(target);

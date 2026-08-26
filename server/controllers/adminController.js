@@ -1,4 +1,4 @@
-import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
 import { Profile } from '../models/Profile.js';
 import { Project } from '../models/Project.js';
 import { Experience } from '../models/Experience.js';
@@ -8,8 +8,10 @@ import { Article } from '../models/Article.js';
 import { Asset } from '../models/Asset.js';
 import { imagekit, getImageKitAuth } from '../config/imagekit.js';
 
-// --- AUTHENTICATION (Cryptographically secure dynamic token store) ---
-const activeSessions = new Map();
+// --- AUTHENTICATION (Stateless JWT for Vercel Serverless Hosting) ---
+const getJwtSecret = () => {
+  return process.env.JWT_SECRET || process.env.ADMIN_PASSWORD || process.env.ADMIN_KEY || 'monograph_stateless_secret_key_2026';
+};
 
 export const loginAdmin = async (req, res) => {
   try {
@@ -27,15 +29,12 @@ export const loginAdmin = async (req, res) => {
       return res.status(401).json({ success: false, error: 'Invalid administrator credentials' });
     }
 
-    // Generate secure 256-bit session token
-    const token = crypto.randomBytes(32).toString('hex');
-    const expiresAt = Date.now() + 24 * 60 * 60 * 1000; // 24h validity
-    activeSessions.set(token, expiresAt);
-
-    // Garbage collect expired sessions
-    for (const [t, exp] of activeSessions.entries()) {
-      if (Date.now() > exp) activeSessions.delete(t);
-    }
+    // Generate stateless signed JWT (7 days validity)
+    const token = jwt.sign(
+      { role: 'Administrator', issuedAt: Date.now() },
+      getJwtSecret(),
+      { expiresIn: '7d' }
+    );
 
     res.json({
       success: true,
@@ -48,14 +47,20 @@ export const loginAdmin = async (req, res) => {
 };
 
 export const verifyAuthToken = (req, res, next) => {
-  const authHeader = req.headers.authorization;
-  const token = authHeader?.replace('Bearer ', '') || req.query.token;
+  try {
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.replace('Bearer ', '') || req.query.token;
 
-  if (!token || !activeSessions.has(token) || Date.now() > activeSessions.get(token)) {
-    if (token && activeSessions.has(token)) activeSessions.delete(token);
-    return res.status(401).json({ success: false, error: 'Unauthorized: Valid admin token required' });
+    if (!token) {
+      return res.status(401).json({ success: false, error: 'Unauthorized: Valid admin token required' });
+    }
+
+    const decoded = jwt.verify(token, getJwtSecret());
+    req.adminUser = decoded;
+    next();
+  } catch (err) {
+    return res.status(401).json({ success: false, error: 'Unauthorized: Token is invalid or expired' });
   }
-  next();
 };
 
 export const checkAuthStatus = async (req, res) => {

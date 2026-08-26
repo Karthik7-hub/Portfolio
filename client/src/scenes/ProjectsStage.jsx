@@ -72,7 +72,7 @@ export const ProjectsStage = () => {
     const relativeX = info.point.x - rect.left - 25; // 25px offset = half of 50px pill width
     const rawIndex = Math.round(relativeX / ITEM_WIDTH);
     const clampedIndex = Math.max(0, Math.min(totalProjects - 1, rawIndex));
-    
+
     if (clampedIndex !== activeProjectIndex) {
       setDragDirection(clampedIndex > activeProjectIndex ? 1 : -1);
       setActiveProjectIndex(clampedIndex);
@@ -85,7 +85,7 @@ export const ProjectsStage = () => {
 
   return (
     <section id="work" className="cinematic-works-carousel-section">
-      
+
       {/* Top Scene Header HUD */}
       <div className="content-constrained" style={{ width: '100%', zIndex: 40 }}>
         <div className="scene-header" style={{ marginBottom: 0 }}>
@@ -99,7 +99,7 @@ export const ProjectsStage = () => {
       </div>
 
       {/* Main Viewport Stage Carousel Frame */}
-      <div 
+      <div
         className="content-constrained works-carousel-viewport"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
@@ -114,9 +114,9 @@ export const ProjectsStage = () => {
             className="works-carousel-slide"
           >
             <div className={`works-cinematic-grid ${isRight ? 'layout-inverted' : ''}`}>
-              
+
               {/* 1. LAYER ONE: PhotoPlate (Artwork Canvas & Frame) */}
-              <div 
+              <div
                 className="works-artwork-frame"
                 style={{ order: isRight ? 2 : 1 }}
               >
@@ -155,22 +155,22 @@ export const ProjectsStage = () => {
                   <span className="index-label">PROJECT 0{activeProjectIndex + 1} // {currentProject.category}</span>
                   <div style={{ display: 'flex', gap: '0.5rem', zIndex: 10 }}>
                     {currentProject.links?.demo && (
-                      <a 
-                        href={currentProject.links.demo} 
-                        className="works-icon-btn" 
-                        title="Live Preview" 
-                        target="_blank" 
+                      <a
+                        href={currentProject.links.demo}
+                        className="works-icon-btn"
+                        title="Live Preview"
+                        target="_blank"
                         rel="noopener noreferrer"
                       >
                         <ArrowUpRight size={15} />
                       </a>
                     )}
                     {currentProject.links?.source && (
-                      <a 
-                        href={currentProject.links.source} 
-                        className="works-icon-btn" 
-                        title="Source Code" 
-                        target="_blank" 
+                      <a
+                        href={currentProject.links.source}
+                        className="works-icon-btn"
+                        title="Source Code"
+                        target="_blank"
                         rel="noopener noreferrer"
                       >
                         <Code2 size={15} />
@@ -217,10 +217,10 @@ export const ProjectsStage = () => {
 
       {/* Bottom Center Dock: Step Buttons & Grabbable Active Pill Track */}
       <div className="content-constrained works-bottom-dock-container">
-        
+
         <div className="works-pill-dock">
           {/* [ ← Prev ] Button */}
-          <button 
+          <button
             type="button"
             className="dock-step-btn"
             onClick={goToPrev}
@@ -231,7 +231,7 @@ export const ProjectsStage = () => {
           </button>
 
           {/* Draggable Numbered Capsule Track */}
-          <div 
+          <div
             ref={trackRef}
             className="dock-grabbable-track"
             style={{ width: `${totalProjects * ITEM_WIDTH}px` }}
@@ -275,7 +275,7 @@ export const ProjectsStage = () => {
           </div>
 
           {/* [ Next → ] Button */}
-          <button 
+          <button
             type="button"
             className="dock-step-btn"
             onClick={goToNext}
@@ -286,6 +286,18 @@ export const ProjectsStage = () => {
           </button>
         </div>
 
+      </div>
+
+      {/* Bottom Track HUD (Consistent Footer) */}
+      <div className="content-constrained" style={{ width: '100%', zIndex: 30, marginTop: '1rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-subtle)', paddingTop: '0.5rem' }}>
+          <span className="caption-text">
+            {profile?.sections?.work?.footer || '03 // FEATURED MONOGRAPH'} // 0{activeProjectIndex + 1} OF 0{totalProjects}
+          </span>
+          <span className="caption-text">
+            {profile?.sections?.work?.hint || 'DRAG CAPSULE OR CLICK TO NAVIGATE ↓'}
+          </span>
+        </div>
       </div>
 
     </section>

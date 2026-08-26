@@ -6,6 +6,7 @@ export const mockProfile = {
   title: "NIT Raipur Undergraduate",
   location: "Srikakulam, Andhra Pradesh, India",
   availability: "Open for internships / opportunities",
+  brandYear: "2026",
   
   hero: {
     tagline: "Personal Monograph & Selected Works",
@@ -29,6 +30,7 @@ export const mockProfile = {
     paragraphs: [
       "Rather than just reading theory, I learn by building software from scratch. When something breaks or a bug shows up, I get curious about why it happened. Most of the time, fixing the problem teaches me something new."
     ],
+    tenetsHeader: "CORE PRINCIPLES",
     tenets: [
       {
         number: "01",
@@ -48,15 +50,90 @@ export const mockProfile = {
     ]
   },
 
+  navigation: [
+    { index: "01", label: "Intro", target: "#intro" },
+    { index: "02", label: "About", target: "#about" },
+    { index: "03", label: "Work", target: "#work" },
+    { index: "04", label: "Experience", target: "#experience" },
+    { index: "05", label: "Skills", target: "#practice" },
+    { index: "06", label: "Lab", target: "#lab" },
+    { index: "07", label: "Writing", target: "#writing" },
+    { index: "08", label: "Contact", target: "#contact" }
+  ],
+
   sections: {
-    intro: { index: "01", header: "ARCHIVE", footer: "01 // MONOGRAPH ENTRANCE", hint: "SCROLL TO UNFURL SCENE 02 ↓" },
-    about: { index: "02", header: "PERSPECTIVE", category: "PHILOSOPHY & CRAFT" },
-    work: { index: "03", header: "SELECTED WORKS", category: "FEATURED MONOGRAPH" },
-    experience: { index: "04", header: "CAREER CHRONOLOGY", category: "CHRONOLOGY DIAL" },
-    practice: { index: "05", header: "PRACTICES & DISCIPLINES", category: "TYPE SPECIMENS // DESK SURFACE", footer: "CURATED ARTIFACTS", hint: "HOVER SPECIMEN TO REVEAL TECHNICAL SPECIFICATION ↓" },
-    lab: { index: "06", header: "LAB & VISUAL STUDIES", category: "ARCHIVAL NOTEBOOK VOLUMES", footer: "PHYSICAL ARCHIVE", hint: "HOVER OR CLICK ANY VOLUME TO INSPECT ↓" },
-    writing: { index: "07", header: "WRITING & NOTES", category: "LOOSE EDITORIAL SHEETS", title: "Writing & Notes", lead: "Notes on systems, interfaces, experiments, and things I learned while building them.", footer: "EDITORIAL ESSAYS", hint: "HOVER ANY ARTICLE TO INSPECT FOLIO ↓" },
-    contact: { index: "08", header: "CONCLUSION", category: "THE LAST DESK // PHYSICAL WORKSPACE", footer: "END OF MONOGRAPH // THE LAST DESK", hint: "SCROLL TOP TO RESTART ↑" }
+    intro: {
+      index: "01",
+      header: "ARCHIVE",
+      category: "NIT Raipur Undergraduate",
+      footer: "01 // MONOGRAPH ENTRANCE",
+      hint: "SCROLL TO UNFURL SCENE 02 ↓"
+    },
+    about: {
+      index: "02",
+      header: "PERSPECTIVE",
+      category: "PHILOSOPHY & CRAFT",
+      footer: "02 // MONOGRAPH PERSPECTIVE",
+      hint: "SCROLL TO UNFURL SCENE 03 ↓"
+    },
+    work: {
+      index: "03",
+      header: "SELECTED WORKS",
+      category: "FEATURED MONOGRAPH",
+      footer: "03 // FEATURED MONOGRAPH",
+      hint: "DRAG CAPSULE OR CLICK TO NAVIGATE ↓"
+    },
+    experience: {
+      index: "04",
+      header: "CAREER CHRONOLOGY",
+      category: "CHRONOLOGY DIAL",
+      footer: "04 // ROTARY CHRONOLOGY DIAL",
+      hint: "SCROLL TO ROTATE CAREER DIAL ↻"
+    },
+    practice: {
+      index: "05",
+      header: "PRACTICES & DISCIPLINES",
+      category: "TYPE SPECIMENS // DESK SURFACE",
+      footer: "CURATED ARTIFACTS",
+      hint: "HOVER SPECIMEN TO REVEAL TECHNICAL SPECIFICATION ↓",
+      watermark: "SPECIMENS",
+      usedInTag: "USED IN"
+    },
+    lab: {
+      index: "06",
+      header: "LAB & VISUAL STUDIES",
+      category: "ARCHIVAL NOTEBOOK VOLUMES",
+      footer: "PHYSICAL ARCHIVE",
+      hint: "HOVER OR CLICK ANY VOLUME TO INSPECT ↓",
+      buttonText: "Launch Interactive Study"
+    },
+    writing: {
+      index: "07",
+      header: "WRITING & NOTES",
+      category: "LOOSE EDITORIAL SHEETS",
+      title: "Writing & Notes",
+      lead: "Notes on systems, interfaces, experiments, and things I learned while building them.",
+      footer: "EDITORIAL ESSAYS",
+      hint: "HOVER ANY ARTICLE TO INSPECT FOLIO ↓",
+      articlePrefix: "ARCHIVAL ARTICLE"
+    },
+    contact: {
+      index: "08",
+      header: "CONCLUSION",
+      category: "THE LAST DESK // PHYSICAL WORKSPACE",
+      footer: "END OF MONOGRAPH // THE LAST DESK",
+      hint: "SCROLL TOP TO RESTART ↑"
+    }
+  },
+
+  footer: {
+    copyright: "© 2026 Vana Karthik. All rights reserved.",
+    colophon: "Designed & Engineered with physical material metaphors.",
+    edition: "Vol. 2026 Monograph Edition",
+    credits: "Crafted with React, GSAP & Node.js",
+    status: "NIT Raipur // Available for Opportunities",
+    timezone: "IST (UTC+5:30) • Srikakulam, India",
+    navLabel: "Personal Monograph & Selected Works"
   },
 
   contact: {
@@ -67,6 +144,7 @@ export const mockProfile = {
     email: "vkarthik4321@gmail.com",
     handwrittenNote: "drop me a line",
     notesLog: "• Auction timers synced\n• FAISS embeddings verified\n• learn by building",
+    notesTag: "NOTES // LOG",
     callingCard: {
       tag: "STUDIO DISPATCH",
       year: "2026",
@@ -81,3 +159,4 @@ export const mockProfile = {
     colophon: "Follow me on these platforms for updates, projects, and insights."
   }
 };
+

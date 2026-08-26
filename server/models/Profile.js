@@ -33,7 +33,21 @@ const SectionMetaSchema = new mongoose.Schema({
   title: { type: String, default: "" },
   lead: { type: String, default: "" },
   footer: { type: String, default: "" },
-  hint: { type: String, default: "" }
+  hint: { type: String, default: "" },
+  watermark: { type: String, default: "" },
+  usedInTag: { type: String, default: "" },
+  buttonText: { type: String, default: "" },
+  articlePrefix: { type: String, default: "" }
+}, { _id: false });
+
+const FooterSchema = new mongoose.Schema({
+  copyright: { type: String, default: "© 2026 Vana Karthik. All rights reserved." },
+  colophon: { type: String, default: "Designed & Engineered with physical material metaphors." },
+  edition: { type: String, default: "Vol. 2026 Monograph Edition" },
+  credits: { type: String, default: "Crafted with React, GSAP & Node.js" },
+  status: { type: String, default: "NIT Raipur // Available for Opportunities" },
+  timezone: { type: String, default: "IST (UTC+5:30) • Srikakulam, India" },
+  navLabel: { type: String, default: "Personal Monograph & Selected Works" }
 }, { _id: false });
 
 const ProfileSchema = new mongoose.Schema({
@@ -64,6 +78,7 @@ const ProfileSchema = new mongoose.Schema({
     heading: { type: String, default: "" },
     lead: { type: String, default: "" },
     paragraphs: [{ type: String }],
+    tenetsHeader: { type: String, default: "CORE PRINCIPLES" },
     tenets: [TenetSchema]
   },
 
@@ -77,6 +92,8 @@ const ProfileSchema = new mongoose.Schema({
     writing: SectionMetaSchema,
     contact: SectionMetaSchema
   },
+
+  footer: FooterSchema,
 
   contact: {
     index: { type: String, default: "" },
@@ -94,3 +111,4 @@ const ProfileSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 export const Profile = mongoose.model('Profile', ProfileSchema);
+
