@@ -95,14 +95,15 @@
   }
 
   /* About Warm Bone Paper Sheet on Mobile/Tablet */
+  .about-stage-section {
+    padding: clamp(2rem, 5vh, 4rem) var(--container-padding);
+  }
+
   .about-paper-layer {
-    position: absolute;
-    inset: clamp(3.8rem, 6.5vh, 5rem) clamp(0.75rem, 2.5vw, 1.5rem) clamp(1rem, 2vh, 1.5rem);
-    width: auto;
-    max-width: calc(100vw - 1.5rem);
+    position: relative;
+    width: 100%;
+    max-width: 100%;
     padding: clamp(1.25rem, 3.5vw, 2.2rem);
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
     border-radius: 8px;
     box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85);
   }
@@ -146,7 +147,6 @@
   }
 
   .about-paper-layer {
-    inset: 3.8rem 0.5rem 0.75rem;
     padding: 1.15rem 1rem;
   }
 

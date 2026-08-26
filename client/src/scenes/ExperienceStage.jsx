@@ -10,12 +10,19 @@ gsap.registerPlugin(ScrollTrigger);
 export const ExperienceStage = () => {
   const { experience, profile } = usePortfolio();
   const containerRef = useRef(null);
+  const layoutRef = useRef(null);
+  const wheelWrapperRef = useRef(null);
   const wheelRef = useRef(null);
-  const m1Ref = useRef(null);
-  const m2Ref = useRef(null);
-  const m3Ref = useRef(null);
+  const markerRef = useRef(null);
 
-  const [role3 = {}, role2 = {}, role1 = {}] = experience?.roles || [];
+  const rawRoles = experience?.roles || [];
+
+  // Sort roles chronologically (2023 -> 2025 -> 2026) for consistent wheel & list flow
+  const sortedRoles = [...rawRoles].sort((a, b) => {
+    const yA = parseInt((a.year || a.period || '').match(/\b(20\d{2})\b/)?.[1] || '0', 10);
+    const yB = parseInt((b.year || b.period || '').match(/\b(20\d{2})\b/)?.[1] || '0', 10);
+    return yA - yB;
+  });
 
   const getCleanYear = (roleObj, fallback) => {
     if (!roleObj) return fallback;
@@ -27,8 +34,12 @@ export const ExperienceStage = () => {
     return fallback;
   };
 
+  const role1 = sortedRoles[0] || {};
+  const role2 = sortedRoles[1] || {};
+  const role3 = sortedRoles[2] || {};
+
   const year1 = getCleanYear(role1, '2023');
-  const year2 = getCleanYear(role2, '2024');
+  const year2 = getCleanYear(role2, '2025');
   const year3 = getCleanYear(role3, '2026');
 
   const [activeYear, setActiveYear] = useState(year1);
@@ -36,34 +47,45 @@ export const ExperienceStage = () => {
   useLayoutEffect(() => {
     const mm = gsap.matchMedia(containerRef);
 
-    // Desktop (> 900px): Signature Pinned Chronology Wheel GSAP Timeline
     mm.add('(min-width: 901px)', () => {
-      gsap.set(m1Ref.current, { opacity: 1, y: 0, autoAlpha: 1 });
-      gsap.set(m2Ref.current, { opacity: 0, y: 30, autoAlpha: 0 });
-      gsap.set(m3Ref.current, { opacity: 0, y: 30, autoAlpha: 0 });
-      gsap.set(wheelRef.current, { rotation: 0 });
+      const stageEl = containerRef.current;
+      const readerEl = stageEl?.querySelector('.experience-milestone-reader');
+      if (!readerEl) return;
 
+      const cardEls = readerEl.querySelectorAll('.milestone-content-layer');
+      if (cardEls.length < 3) return;
+
+      // Set initial stair positions for card deck:
+      // Card 1: Front (y: 0, scale: 1.0, opacity: 1, zIndex: 10)
+      // Card 2: Stair 2 (y: 25px, scale: 0.94, opacity: 0.35, zIndex: 5)
+      // Card 3: Stair 3 (y: 50px, scale: 0.88, opacity: 0.15, zIndex: 2)
+      gsap.set(cardEls[0], { y: 0, scale: 1.0, opacity: 1, zIndex: 10 });
+      gsap.set(cardEls[1], { y: 25, scale: 0.94, opacity: 0.35, zIndex: 5 });
+      gsap.set(cardEls[2], { y: 50, scale: 0.88, opacity: 0.15, zIndex: 2 });
+
+      if (layoutRef.current) gsap.set(layoutRef.current, { y: 0 });
+
+      // Initial wheel rotation & internal position
+      gsap.set(wheelWrapperRef.current, { y: 0 });
+      gsap.set(markerRef.current, { y: 0 });
+      gsap.set(wheelRef.current, { rotation: 0, x: 0 });
+
+      // SOFT PIN ARCHITECTURE:
+      // Outer section displacement = 40px over 1200px user scroll (~3.3% outer movement ratio)
+      // Internal animation progress = 100% (Wheel rotates 0° -> 240°, Cards step 2023 -> 2025 -> 2026)
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top top',
-          end: '+=1900',
-          pin: true,
-          scrub: 0.9,
-          snap: {
-            snapTo: [0, 0.5, 1],
-            duration: { min: 0.3, max: 0.65 },
-            delay: 0.08,
-            ease: 'power2.out',
-            inertia: false,
-          },
-          anticipatePin: 1,
+          trigger: stageEl,
+          start: 'top 80%',
+          end: 'bottom 20%',
+          pin: false,
+          scrub: 0.6,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const p = self.progress;
-            if (p < 0.33) {
+            if (p < 0.35) {
               setActiveYear(year1);
-            } else if (p < 0.67) {
+            } else if (p < 0.70) {
               setActiveYear(year2);
             } else {
               setActiveYear(year3);
@@ -72,26 +94,22 @@ export const ExperienceStage = () => {
         },
       });
 
-      // STAGE 1: 0.0 -> 1.0 (2023 -> 2024)
-      tl.to(wheelRef.current, { rotation: 120, duration: 1.0, ease: 'none' }, 0);
-      tl.to(m1Ref.current, { opacity: 0, y: -25, scale: 0.96, autoAlpha: 0, duration: 0.45, ease: 'power2.inOut' }, 0.05);
-      tl.fromTo(m2Ref.current, { opacity: 0, y: 30, scale: 0.96, autoAlpha: 0 }, { opacity: 1, y: 0, scale: 1, autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, 0.45);
+      // 1. Subtle Outer Section Displacement: Exactly 12px over the scroll range
+      if (layoutRef.current) {
+        tl.to(layoutRef.current, { y: 12, ease: 'none', duration: 0.90 }, 0);
+      }
 
-      // STAGE 2: 1.0 -> 2.0 (2024 -> 2026)
-      tl.to(wheelRef.current, { rotation: 240, duration: 1.0, ease: 'none' }, 1.0);
-      tl.to(m2Ref.current, { opacity: 0, y: -25, scale: 0.96, autoAlpha: 0, duration: 0.45, ease: 'power2.inOut' }, 1.05);
-      tl.fromTo(m3Ref.current, { opacity: 0, y: 30, scale: 0.96, autoAlpha: 0 }, { opacity: 1, y: 0, scale: 1, autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, 1.45);
-    });
+      // 2. Internal Animation (100% progress): Wheel rotation 0deg -> 120deg -> 240deg + float x: 0 -> 25px
+      tl.to(wheelRef.current, { rotation: 120, x: 12, ease: 'power1.inOut', duration: 0.45 }, 0)
+        .to(wheelRef.current, { rotation: 240, x: 25, ease: 'power1.inOut', duration: 0.45 }, 0.45);
 
-    // Tablet & Mobile (<= 900px): Seamless unpinned vertical chronological timeline
-    mm.add('(max-width: 900px)', () => {
-      gsap.set([m1Ref.current, m2Ref.current, m3Ref.current], {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        autoAlpha: 1,
-        clearProps: 'all'
-      });
+      // 3. Internal Animation (100% progress): Staircase Deck Card Transitions
+      tl.to(cardEls[0], { y: -110, scale: 0.94, opacity: 0, zIndex: 1, ease: 'power1.inOut', duration: 0.45 }, 0)
+        .to(cardEls[1], { y: 0, scale: 1.0, opacity: 1, zIndex: 10, ease: 'power1.inOut', duration: 0.45 }, 0)
+        .to(cardEls[2], { y: 25, scale: 0.94, opacity: 0.35, zIndex: 5, ease: 'power1.inOut', duration: 0.45 }, 0)
+
+        .to(cardEls[1], { y: -110, scale: 0.94, opacity: 0, zIndex: 2, ease: 'power1.inOut', duration: 0.45 }, 0.45)
+        .to(cardEls[2], { y: 0, scale: 1.0, opacity: 1, zIndex: 10, ease: 'power1.inOut', duration: 0.45 }, 0.45);
     });
 
     return () => mm.revert();
@@ -99,7 +117,7 @@ export const ExperienceStage = () => {
 
   return (
     <div id="experience" ref={containerRef} className="experience-wheel-stage">
-      
+
       {/* Top Scene Header HUD */}
       <div className="content-constrained" style={{ width: '100%', zIndex: 30 }}>
         <div className="scene-header" style={{ marginBottom: 0 }}>
@@ -113,152 +131,79 @@ export const ExperienceStage = () => {
       </div>
 
       {/* Main Viewport Grid: Left = Wheel, Center = Marker, Right = Cards */}
-      <div className="content-constrained experience-wheel-layout">
-        
-        {/* Left Column: Signature Cropped Chronology Paper Wheel */}
-        <div className="experience-wheel-wrapper">
+      <div ref={layoutRef} className="content-constrained experience-wheel-layout">
+
+        {/* Left Column: Signature Cropped Chronology Paper Wheel (Vertical Moving Container) */}
+        <div ref={wheelWrapperRef} className="experience-wheel-wrapper">
           <ChronologyWheel ref={wheelRef} roles={[role1, role2, role3]} />
         </div>
 
-        {/* Center: Fixed Reading Marker Horizon */}
-        <div className="experience-marker-horizon">
+        {/* Center: Fixed Reading Marker Horizon (Vertical Moving Horizon) */}
+        <div ref={markerRef} className="experience-marker-horizon">
           <div className="marker-lens-bead">
             <span className="marker-dot" />
           </div>
           <div className="marker-line" />
         </div>
 
-        {/* Right Column: Active Milestone Reader (Warm Bone Paper Cards) */}
+        {/* Right Column: Active Milestone Reader (Warm Bone Paper Cards in Vertical Sequence) */}
         <div className="experience-milestone-reader">
-          
-          {/* Milestone 1 (2023) */}
-          <div ref={m1Ref} className="milestone-content-layer">
-            <div className="milestone-year-badge">{year1}</div>
-            <PaperSheet variant="bone" className="milestone-card-inner">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span className="index-label" style={{ color: '#55555d' }}>{role1.category || 'ACADEMIC & CORE INITIATIVE'}</span>
-                <span className="caption-text" style={{ color: '#55555d' }}>{role1.location || 'Raipur, Chhattisgarh'}</span>
-              </div>
 
-              <div>
-                <h3 className="project-title" style={{ fontSize: '1.55rem', color: '#111113' }}>
-                  {role1.role || 'B.Tech in Computer Science and Engineering'}
-                </h3>
-                <p className="caption-text" style={{ color: '#55555d', marginTop: '0.2rem' }}>
-                  {role1.company || 'National Institute of Technology Raipur'}
-                </p>
-              </div>
+          {sortedRoles.map((roleObj, index) => {
+            const yearStr = getCleanYear(roleObj, index === 0 ? '2023' : index === 1 ? '2025' : '2026');
+            const isActive = activeYear === yearStr;
 
-              <p className="body-regular" style={{ color: '#2a2a30' }}>
-                {role1.description}
-              </p>
+            return (
+              <div
+                key={roleObj.role || index}
+                className={`milestone-content-layer ${isActive ? 'active-milestone' : ''}`}
+              >
+                <div className="milestone-year-badge">{yearStr}</div>
+                <PaperSheet variant="bone" className="milestone-card-inner">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                    <span className="index-label" style={{ color: '#55555d' }}>{roleObj.category || 'CHRONOLOGY MILESTONE'}</span>
+                    <span className="caption-text" style={{ color: '#55555d' }}>{roleObj.location || 'Raipur, Chhattisgarh'}</span>
+                  </div>
 
-              <div className="milestone-highlights">
-                {(role1.highlights || []).map((h, i) => (
-                  <div key={i} className="highlight-bullet">
-                    <span className="bullet-dot" style={{ backgroundColor: '#111113' }} />
-                    <p className="body-regular" style={{ fontSize: '0.84rem', color: '#333338' }}>
-                      {h}
+                  <div>
+                    <h3 className="project-title" style={{ fontSize: '1.55rem', color: '#111113' }}>
+                      {roleObj.role}
+                    </h3>
+                    <p className="caption-text" style={{ color: '#55555d', marginTop: '0.2rem' }}>
+                      {roleObj.company}
                     </p>
                   </div>
-                ))}
+
+                  <p className="body-regular" style={{ color: '#2a2a30' }}>
+                    {roleObj.description}
+                  </p>
+
+                  {roleObj.highlights?.length > 0 && (
+                    <div className="milestone-highlights">
+                      {roleObj.highlights.map((h, i) => (
+                        <div key={i} className="highlight-bullet">
+                          <span className="bullet-dot" style={{ backgroundColor: '#111113' }} />
+                          <p className="body-regular" style={{ fontSize: '0.84rem', color: '#333338' }}>
+                            {h}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {roleObj.tech?.length > 0 && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.25rem' }}>
+                      {roleObj.tech.map((t) => (
+                        <span key={t} className="editorial-tag" style={{ background: 'rgba(0,0,0,0.06)', color: '#111113', borderColor: 'rgba(0,0,0,0.12)' }}>
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </PaperSheet>
               </div>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.25rem' }}>
-                {(role1.tech || []).map((t) => (
-                  <span key={t} className="editorial-tag" style={{ background: 'rgba(0,0,0,0.06)', color: '#111113', borderColor: 'rgba(0,0,0,0.12)' }}>
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </PaperSheet>
-          </div>
-
-          {/* Milestone 2 (2024 / 2025) */}
-          <div ref={m2Ref} className="milestone-content-layer" style={{ opacity: 0 }}>
-            <div className="milestone-year-badge">{year2}</div>
-            <PaperSheet variant="bone" className="milestone-card-inner">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span className="index-label" style={{ color: '#55555d' }}>{role2.category || 'ALGORITHMIC PROBLEM SOLVING'}</span>
-                <span className="caption-text" style={{ color: '#55555d' }}>{role2.location || 'Online Contests'}</span>
-              </div>
-
-              <div>
-                <h3 className="project-title" style={{ fontSize: '1.55rem', color: '#111113' }}>
-                  {role2.role || 'Competitive Problem Solving'}
-                </h3>
-                <p className="caption-text" style={{ color: '#55555d', marginTop: '0.2rem' }}>
-                  {role2.company || 'LeetCode · CodeChef · Codeforces'}
-                </p>
-              </div>
-
-              <p className="body-regular" style={{ color: '#2a2a30' }}>
-                {role2.description}
-              </p>
-
-              <div className="milestone-highlights">
-                {(role2.highlights || []).map((h, i) => (
-                  <div key={i} className="highlight-bullet">
-                    <span className="bullet-dot" style={{ backgroundColor: '#111113' }} />
-                    <p className="body-regular" style={{ fontSize: '0.84rem', color: '#333338' }}>
-                      {h}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.25rem' }}>
-                {(role2.tech || []).map((t) => (
-                  <span key={t} className="editorial-tag" style={{ background: 'rgba(0,0,0,0.06)', color: '#111113', borderColor: 'rgba(0,0,0,0.12)' }}>
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </PaperSheet>
-          </div>
-
-          {/* Milestone 3 (2026) */}
-          <div ref={m3Ref} className="milestone-content-layer" style={{ opacity: 0 }}>
-            <div className="milestone-year-badge">{year3}</div>
-            <PaperSheet variant="bone" className="milestone-card-inner">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span className="index-label" style={{ color: '#55555d' }}>{role3.category || 'LEADERSHIP & OPERATIONS'}</span>
-                <span className="caption-text" style={{ color: '#55555d' }}>{role3.location || 'Raipur, Chhattisgarh'}</span>
-              </div>
-
-              <div>
-                <h3 className="project-title" style={{ fontSize: '1.55rem', color: '#111113' }}>
-                  {role3.role || 'Core Coordinator — Eclectika'}
-                </h3>
-                <p className="caption-text" style={{ color: '#55555d', marginTop: '0.2rem' }}>
-                  {role3.company || 'Sanskriti Club, NIT Raipur'}
-                </p>
-              </div>
-
-              <p className="body-regular" style={{ color: '#2a2a30' }}>
-                {role3.description}
-              </p>
-
-              <div className="milestone-highlights">
-                {(role3.highlights || []).map((h, i) => (
-                  <div key={i} className="highlight-bullet">
-                    <span className="bullet-dot" style={{ backgroundColor: '#111113' }} />
-                    <p className="body-regular" style={{ fontSize: '0.84rem', color: '#333338' }}>
-                      {h}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.25rem' }}>
-                {(role3.tech || []).map((t) => (
-                  <span key={t} className="editorial-tag" style={{ background: 'rgba(0,0,0,0.06)', color: '#111113', borderColor: 'rgba(0,0,0,0.12)' }}>
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </PaperSheet>
-          </div>
+            );
+          })}
 
         </div>
 
@@ -275,3 +220,4 @@ export const ExperienceStage = () => {
     </div>
   );
 };
+

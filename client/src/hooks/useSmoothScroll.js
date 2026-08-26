@@ -5,19 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SECTION_ANCHORS = [
-  '#intro',
-  '#work',
-  '#experience',
-  '#practice',
-  '#lab',
-  '#writing',
-  '#contact',
-];
-
-// Subtle proximity threshold — tight enough to avoid false triggers inside pinned stages
-const PROXIMITY_PX = () => window.innerHeight * 0.05;
-
 export const useSmoothScroll = () => {
   useEffect(() => {
     const lenis = new Lenis({
@@ -36,94 +23,11 @@ export const useSmoothScroll = () => {
     gsap.ticker.add(updateTicker);
     gsap.ticker.lagSmoothing(500, 33);
 
-    // -------------------------------------------------------------------------
-    // PROXIMITY SNAP — arm/disarm velocity pattern
-    //
-    // How it works:
-    //   1. Velocity listener watches Lenis velocity on every frame
-    //   2. When velocity drops below threshold → ARM a delayed snap check
-    //   3. If velocity rises again before the delay → DISARM (user is still scrolling)
-    //   4. If delay elapses without new movement → fire trySnap (one shot)
-    //   5. isSnapping blocks all new arms while a snap glide is in progress
-    //
-    // This avoids the `scrollend` over-firing problem and the double-fire
-    // race condition from the previous version.
-    // -------------------------------------------------------------------------
-    let isSnapping = false;
-    let snapArmed = false;
-    let snapTimeout = null;
-    let safetyTimer = null;
-
-    const getSectionTops = () =>
-      SECTION_ANCHORS
-        .map((sel) => document.querySelector(sel))
-        .filter(Boolean)
-        .map((el) => Math.round(el.getBoundingClientRect().top + window.scrollY));
-
-    const trySnap = () => {
-      snapArmed = false;
-      if (isSnapping || window.__navHookActive) return;
-
-      const currentY = window.scrollY;
-      const threshold = PROXIMITY_PX();
-      const tops = getSectionTops();
-
-      let bestDist = Infinity;
-      let target = null;
-
-      for (const top of tops) {
-        const dist = Math.abs(currentY - top);
-        if (dist < threshold && dist < bestDist) {
-          bestDist = dist;
-          target = top;
-        }
-      }
-
-      if (target === null || Math.abs(currentY - target) <= 4) return;
-
-      isSnapping = true;
-      clearTimeout(safetyTimer);
-      safetyTimer = setTimeout(() => { isSnapping = false; }, 2500);
-
-      lenis.scrollTo(target, {
-        duration: 1.3,
-        onComplete: () => {
-          clearTimeout(safetyTimer);
-          isSnapping = false;
-        },
-      });
-    };
-
-    // Lenis velocity listener — pure internal event, no native scroll listener
-    lenis.on('scroll', ({ velocity }) => {
-      // Disable auto-positioning / proximity snapping when the side menu is active (<= 900px)
-      if (window.innerWidth <= 900 || isSnapping || window.__navHookActive) {
-        clearTimeout(snapTimeout);
-        snapArmed = false;
-        return;
-      }
-
-      if (Math.abs(velocity) < 0.03) {
-        // Velocity is near zero — arm the snap if not already armed
-        if (!snapArmed) {
-          snapArmed = true;
-          snapTimeout = setTimeout(trySnap, 400); // wait 400ms to confirm stopped
-        }
-      } else {
-        // Still moving — disarm any pending snap
-        if (snapArmed) {
-          snapArmed = false;
-          clearTimeout(snapTimeout);
-        }
-      }
-    });
-
+    // Single ScrollTrigger refresh after mount to ensure pin spacers are correct.
     const refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 200);
 
     return () => {
       clearTimeout(refreshTimer);
-      clearTimeout(snapTimeout);
-      clearTimeout(safetyTimer);
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
     };

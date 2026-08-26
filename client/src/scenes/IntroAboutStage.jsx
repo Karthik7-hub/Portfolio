@@ -8,7 +8,9 @@ import { GlassLens } from '../components/materials/GlassLens';
 gsap.registerPlugin(ScrollTrigger);
 
 export const IntroAboutStage = () => {
-  const containerRef = useRef(null);
+  const introRef = useRef(null);
+  const aboutRef = useRef(null);
+  
   const headlineLine1Ref = useRef(null);
   const headlineLine2Ref = useRef(null);
   const headlineLine3Ref = useRef(null);
@@ -16,7 +18,7 @@ export const IntroAboutStage = () => {
   const introSubtextRef = useRef(null);
   const introPhotoRef = useRef(null);
   const introGlassBadgeRef = useRef(null);
-  const glassBladeRef = useRef(null);
+  
   const aboutPaperRef = useRef(null);
   const aboutHeadingRef = useRef(null);
   const aboutTenetsRef = useRef(null);
@@ -25,78 +27,92 @@ export const IntroAboutStage = () => {
   const { hero, about } = profile;
 
   useLayoutEffect(() => {
-    const mm = gsap.matchMedia(containerRef);
+    const mm = gsap.matchMedia();
 
-    // Desktop (> 900px): Full desktop cinematic pinned transformation
+    // Intro Section: Unpinned scrub — elements move left and fade as user scrolls past #intro
     mm.add('(min-width: 901px)', () => {
-      const tl = gsap.timeline({
+      const tlIntro = gsap.timeline({
         scrollTrigger: {
-          id: 'intro-about-trigger',
-          trigger: containerRef.current,
+          id: 'intro-trigger',
+          trigger: introRef.current,
           start: 'top top',
-          end: '+=1900',
-          pin: true,
-          scrub: 1.0,
-          // snap removed: ST snap was forcing scroll to 0 or 1900 from any mid-pin position.
-          // Evidence: stop@200→final:0, stop@500→final:1900, stop@950→final:0 with snap ON.
-          //           stop@200→final:200, stop@500→final:500, stop@950→final:950 with snap OFF.
-          anticipatePin: 1,
+          end: 'bottom top',
+          scrub: 0.6,
           invalidateOnRefresh: true,
         },
       });
 
-      tl.to(headlineLine1Ref.current, { x: '-70vw', opacity: 0, ease: 'power1.inOut' }, 0.05)
-        .to(headlineLine2Ref.current, { x: '-85vw', opacity: 0, ease: 'power1.inOut' }, 0.07)
-        .to(headlineLine3Ref.current, { x: '-80vw', opacity: 0, ease: 'power1.inOut' }, 0.09)
-        .to(headlineLine4Ref.current, { x: '-75vw', opacity: 0, ease: 'power1.inOut' }, 0.11)
-        .to(introSubtextRef.current, { x: '-60vw', opacity: 0, ease: 'power1.inOut' }, 0.08)
-        .to(introPhotoRef.current, { x: '-20vw', scale: 0.92, opacity: 0, ease: 'power1.inOut' }, 0.12)
-        .to(introGlassBadgeRef.current, { x: '-30vw', opacity: 0, ease: 'power1.inOut' }, 0.10)
-        .fromTo(glassBladeRef.current, { x: '100vw', opacity: 0 }, { x: '-100vw', opacity: 0.8, ease: 'power1.inOut' }, 0.20)
-        .fromTo(aboutPaperRef.current, { x: '100vw', scale: 0.96, opacity: 0 }, { x: '0vw', scale: 1, opacity: 1, ease: 'power1.out' }, 0.28)
-        .fromTo(aboutHeadingRef.current, { opacity: 0, y: 25 }, { opacity: 1, y: 0, ease: 'power1.out' }, 0.48)
-        .fromTo(aboutTenetsRef.current, { opacity: 0, y: 25 }, { opacity: 1, y: 0, ease: 'power1.out' }, 0.55);
+      tlIntro
+        .to(headlineLine1Ref.current, { x: '-60vw', opacity: 0, ease: 'power1.inOut' }, 0)
+        .to(headlineLine2Ref.current, { x: '-70vw', opacity: 0, ease: 'power1.inOut' }, 0.02)
+        .to(headlineLine3Ref.current, { x: '-65vw', opacity: 0, ease: 'power1.inOut' }, 0.04)
+        .to(headlineLine4Ref.current, { x: '-60vw', opacity: 0, ease: 'power1.inOut' }, 0.06)
+        .to(introSubtextRef.current, { x: '-50vw', opacity: 0, ease: 'power1.inOut' }, 0.03)
+        .to(introPhotoRef.current, { x: '-20vw', scale: 0.94, opacity: 0, ease: 'power1.inOut' }, 0.05)
+        .to(introGlassBadgeRef.current, { x: '-25vw', opacity: 0, ease: 'power1.inOut' }, 0.04);
+
+      // About Section: Unpinned scrub — paper sheet & content slide in gently as user enters #about
+      const tlAbout = gsap.timeline({
+        scrollTrigger: {
+          id: 'about-trigger',
+          trigger: aboutRef.current,
+          start: 'top 85%',
+          end: 'top 30%',
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      tlAbout
+        .fromTo(aboutPaperRef.current, { y: 60, opacity: 0.2 }, { y: 0, opacity: 1, ease: 'power1.out' }, 0)
+        .fromTo(aboutHeadingRef.current, { opacity: 0, y: 25 }, { opacity: 1, y: 0, ease: 'power1.out' }, 0.15)
+        .fromTo(aboutTenetsRef.current, { opacity: 0, y: 25 }, { opacity: 1, y: 0, ease: 'power1.out' }, 0.25);
     });
 
-    // Tablet & Mobile (<= 900px): Synchronized with side-menu trigger, free un-snapped scrub
+    // Mobile (<= 900px): Clean mobile unpinned transitions
     mm.add('(max-width: 900px)', () => {
-      const tl = gsap.timeline({
+      const tlIntro = gsap.timeline({
         scrollTrigger: {
-          id: 'intro-about-trigger',
-          trigger: containerRef.current,
+          id: 'intro-trigger-mobile',
+          trigger: introRef.current,
           start: 'top top',
-          end: '+=1200',
-          pin: true,
-          scrub: 0.8,
-          anticipatePin: 1,
+          end: 'bottom 40%',
+          scrub: 0.6,
           invalidateOnRefresh: true,
         },
       });
 
-      tl.to(headlineLine1Ref.current, { x: '-80vw', opacity: 0, ease: 'power1.inOut' }, 0.05)
-        .to(headlineLine2Ref.current, { x: '-80vw', opacity: 0, ease: 'power1.inOut' }, 0.07)
-        .to(headlineLine3Ref.current, { x: '-80vw', opacity: 0, ease: 'power1.inOut' }, 0.09)
-        .to(headlineLine4Ref.current, { x: '-80vw', opacity: 0, ease: 'power1.inOut' }, 0.11)
-        .to(introSubtextRef.current, { x: '-80vw', opacity: 0, ease: 'power1.inOut' }, 0.08)
-        .to(introPhotoRef.current, { y: '-15vh', scale: 0.9, opacity: 0, ease: 'power1.inOut' }, 0.10)
-        .to(introGlassBadgeRef.current, { opacity: 0, ease: 'power1.inOut' }, 0.08)
-        .fromTo(glassBladeRef.current, { x: '100vw', opacity: 0 }, { x: '-100vw', opacity: 0.5, ease: 'power1.inOut' }, 0.18)
-        .fromTo(aboutPaperRef.current, { x: '100vw', opacity: 0 }, { x: '0vw', opacity: 1, ease: 'power1.out' }, 0.25)
-        .fromTo(aboutHeadingRef.current, { opacity: 0, y: 15 }, { opacity: 1, y: 0, ease: 'power1.out' }, 0.45)
-        .fromTo(aboutTenetsRef.current, { opacity: 0, y: 15 }, { opacity: 1, y: 0, ease: 'power1.out' }, 0.52);
+      tlIntro
+        .to([headlineLine1Ref.current, headlineLine2Ref.current, headlineLine3Ref.current, headlineLine4Ref.current], { x: '-40vw', opacity: 0, ease: 'power1.inOut', stagger: 0.02 }, 0)
+        .to(introSubtextRef.current, { opacity: 0, ease: 'power1.inOut' }, 0.05)
+        .to(introPhotoRef.current, { opacity: 0, scale: 0.95, ease: 'power1.inOut' }, 0.05);
+
+      const tlAbout = gsap.timeline({
+        scrollTrigger: {
+          id: 'about-trigger-mobile',
+          trigger: aboutRef.current,
+          start: 'top 90%',
+          end: 'top 40%',
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      tlAbout
+        .fromTo(aboutPaperRef.current, { y: 40, opacity: 0 }, { y: 0, opacity: 1, ease: 'power1.out' }, 0)
+        .fromTo(aboutHeadingRef.current, { opacity: 0, y: 15 }, { opacity: 1, y: 0, ease: 'power1.out' }, 0.15)
+        .fromTo(aboutTenetsRef.current, { opacity: 0, y: 15 }, { opacity: 1, y: 0, ease: 'power1.out' }, 0.20);
     });
 
     return () => mm.revert();
   }, []);
 
   return (
-    <div ref={containerRef} id="intro" className="pinned-stage-viewport">
-      <div id="about" style={{ position: 'absolute', top: '50%', pointerEvents: 'none' }} />
-      
+    <>
       {/* =========================================================================
-          LAYER 1: INTRO VIEWPORT COMPOSITION
+          SECTION 1: INTRO HERO VIEWPORT
          ========================================================================= */}
-      <div className="stage-layer intro-stage-layer">
+      <section ref={introRef} id="intro" className="intro-stage-section">
         <div className="content-constrained intro-grid-viewport">
           
           {/* Left Typography Block */}
@@ -159,70 +175,67 @@ export const IntroAboutStage = () => {
           <span className="caption-text">{profile?.sections?.intro?.footer || '01 // MONOGRAPH ENTRANCE'}</span>
           <span className="caption-text">{profile?.sections?.intro?.hint || 'SCROLL TO UNFURL SCENE 02 ↓'}</span>
         </div>
-      </div>
+      </section>
 
       {/* =========================================================================
-          LAYER 2: TRANSLUCENT FROSTED GLASS SWEEP BLADE
+          SECTION 2: WARM BONE ARCHIVAL PAPER SHEET (ABOUT SCENE)
          ========================================================================= */}
-      <div ref={glassBladeRef} className="glass-sweep-blade" />
-
-      {/* =========================================================================
-          LAYER 3: WARM BONE ARCHIVAL PAPER SHEET (ABOUT SCENE)
-         ========================================================================= */}
-      <div ref={aboutPaperRef} className="about-paper-layer paper-sheet-bone">
-        <div className="about-paper-content">
-          
-          {/* Header within Paper */}
-          <div className="scene-header" style={{ borderColor: 'rgba(0,0,0,0.12)', marginBottom: '1.5rem' }}>
-            <span className="index-label" style={{ color: '#55555d' }}>
-              {profile?.sections?.about?.index || about.index || '02'} / {profile?.sections?.about?.header || 'PERSPECTIVE'}
-            </span>
-            <span className="caption-text" style={{ color: '#55555d' }}>
-              {profile?.sections?.about?.category || 'PHILOSOPHY & CRAFT'}
-            </span>
-          </div>
-
-          <div className="about-stage-grid">
+      <section ref={aboutRef} id="about" className="about-stage-section">
+        <div ref={aboutPaperRef} className="about-paper-layer paper-sheet-bone">
+          <div className="about-paper-content">
             
-            {/* Left Column of About Paper */}
-            <div ref={aboutHeadingRef} className="about-manifesto-column">
-              <h2 className="section-hero-title" style={{ color: '#111113' }}>
-                {about.heading}
-              </h2>
-              
-              <p className="editorial-lead" style={{ color: '#2a2a30', marginTop: '1rem' }}>
-                "{about.lead}"
-              </p>
-
-              <p className="body-large" style={{ color: '#33333a', marginTop: '1rem' }}>
-                {about.paragraphs[0]}
-              </p>
+            {/* Header within Paper */}
+            <div className="scene-header" style={{ borderColor: 'rgba(0,0,0,0.12)', marginBottom: '1.5rem' }}>
+              <span className="index-label" style={{ color: '#55555d' }}>
+                {profile?.sections?.about?.index || about.index || '02'} / {profile?.sections?.about?.header || 'PERSPECTIVE'}
+              </span>
+              <span className="caption-text" style={{ color: '#55555d' }}>
+                {profile?.sections?.about?.category || 'PHILOSOPHY & CRAFT'}
+              </span>
             </div>
 
-            {/* Right Column of About Paper: Core Tenets */}
-            <div ref={aboutTenetsRef} className="about-tenets-column">
-              <span className="index-label" style={{ color: '#55555d' }}>{about.tenetsHeader || 'CORE PRINCIPLES'}</span>
+            <div className="about-stage-grid">
+              
+              {/* Left Column of About Paper */}
+              <div ref={aboutHeadingRef} className="about-manifesto-column">
+                <h2 className="section-hero-title" style={{ color: '#111113' }}>
+                  {about.heading}
+                </h2>
+                
+                <p className="editorial-lead" style={{ color: '#2a2a30', marginTop: '1rem' }}>
+                  "{about.lead}"
+                </p>
 
-              <div className="tenets-stack">
-                {about.tenets.map((tenet) => (
-                  <div key={tenet.number} className="tenet-card-bone">
-                    <div className="tenet-header">
-                      <span className="tenet-num" style={{ color: '#777780' }}>{tenet.number}</span>
-                      <span className="tenet-title" style={{ color: '#111113' }}>{tenet.title}</span>
-                    </div>
-                    <p className="body-regular" style={{ color: '#383840', fontSize: '0.88rem' }}>
-                      {tenet.description}
-                    </p>
-                  </div>
-                ))}
+                <p className="body-large" style={{ color: '#33333a', marginTop: '1rem' }}>
+                  {about.paragraphs[0]}
+                </p>
               </div>
+
+              {/* Right Column of About Paper: Core Tenets */}
+              <div ref={aboutTenetsRef} className="about-tenets-column">
+                <span className="index-label" style={{ color: '#55555d' }}>{about.tenetsHeader || 'CORE PRINCIPLES'}</span>
+
+                <div className="tenets-stack">
+                  {about.tenets.map((tenet) => (
+                    <div key={tenet.number} className="tenet-card-bone">
+                      <div className="tenet-header">
+                        <span className="tenet-num" style={{ color: '#777780' }}>{tenet.number}</span>
+                        <span className="tenet-title" style={{ color: '#111113' }}>{tenet.title}</span>
+                      </div>
+                      <p className="body-regular" style={{ color: '#383840', fontSize: '0.88rem' }}>
+                        {tenet.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
             </div>
 
           </div>
-
         </div>
-      </div>
-
-    </div>
+      </section>
+    </>
   );
 };
+

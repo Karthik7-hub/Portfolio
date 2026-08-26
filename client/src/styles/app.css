@@ -143,6 +143,34 @@
 /* =========================================================================
    PINNED SCENE STAGE (SCENE 01: INTRO → SCENE 02: ABOUT TRANSFORMATION)
    ========================================================================= */
+.intro-stage-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(4.5rem, 8vh, 6rem) var(--container-padding) clamp(1.25rem, 2.5vh, 2rem);
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: var(--color-canvas);
+  z-index: 10;
+}
+
+.about-stage-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(4rem, 8vh, 6rem) var(--container-padding);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background-color: var(--color-canvas);
+  z-index: 10;
+}
+
 .pinned-stage-viewport {
   position: relative;
   width: 100vw;
@@ -156,14 +184,11 @@
 }
 
 .stage-layer {
-  position: absolute;
-  inset: 0;
+  position: relative;
   width: 100%;
-  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(4.5rem, 8vh, 6rem) var(--container-padding) clamp(1.25rem, 2.5vh, 2rem);
   box-sizing: border-box;
 }
 
@@ -290,20 +315,19 @@
 
 /* --- About Paper Sheet Layer --- */
 .about-paper-layer {
-  position: absolute;
-  top: clamp(2rem, 5vh, 4rem);
-  bottom: clamp(2rem, 5vh, 4rem);
-  right: clamp(1.5rem, 4vw, 4rem);
-  width: clamp(340px, 76vw, 1160px);
-  max-width: 92vw;
-  z-index: 40;
+  position: relative;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  z-index: 20;
   border-radius: 8px;
-  will-change: transform, box-shadow;
+  will-change: transform, opacity;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: clamp(2rem, 4.5vw, 4rem);
   box-sizing: border-box;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85);
 }
 
 .about-paper-content {
@@ -834,49 +858,47 @@
    ========================================================================= */
 .experience-wheel-stage {
   position: relative;
-  width: 100vw;
-  height: 100svh;
-  height: 100dvh;
-  overflow: hidden;
+  width: 100%;
+  min-height: auto;
+  overflow: visible;
   background-color: var(--color-canvas);
   z-index: 16;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(3.5rem, 6vh, 4.5rem) var(--container-padding) clamp(1rem, 2vh, 1.5rem);
+  padding: clamp(3rem, 5vh, 4rem) var(--container-padding);
   box-sizing: border-box;
 }
 
 .experience-wheel-layout {
+  position: relative;
   display: grid;
-  grid-template-columns: 0.9fr 50px 1.1fr;
-  gap: clamp(1rem, 2.5vw, 2.5rem);
+  grid-template-columns: 560px 40px 1fr;
+  gap: 0.5rem;
   align-items: center;
   width: 100%;
   max-width: var(--container-max);
-  height: calc(100svh - 130px);
-  position: relative;
-  margin: auto 0;
+  margin: 1rem auto;
   z-index: 10;
 }
 
 .experience-wheel-wrapper {
   position: relative;
+  align-self: center;
   width: 100%;
-  height: 100%;
+  height: 520px;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   overflow: visible;
+  z-index: 20;
+  will-change: transform;
 }
 
 .chronology-wheel-container {
   position: absolute;
-  left: -260px;
+  left: -550px;
   top: 50%;
   transform: translateY(-50%);
-  width: clamp(520px, 48vw, 680px);
-  height: clamp(520px, 48vw, 680px);
+  width: clamp(1000px, 72vw, 1240px);
+  height: clamp(1000px, 72vw, 1240px);
   pointer-events: none;
 }
 
@@ -915,9 +937,12 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  width: 50px;
-  height: 100%;
-  z-index: 20;
+  align-self: center;
+  width: 40px;
+  height: 40px;
+  z-index: 25;
+  margin-top: 0;
+  will-change: transform;
 }
 
 .marker-line {
@@ -940,22 +965,31 @@
 .experience-milestone-reader {
   position: relative;
   width: 100%;
-  height: 100%;
-  max-height: 480px;
-  display: flex;
-  align-items: center;
+  min-height: 520px;
+  margin-top: 1rem;
 }
 
 .milestone-content-layer {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 0.4rem;
-  will-change: transform, opacity;
+  opacity: 0.15;
+  filter: blur(1.5px);
+  transform: scale(0.92) translateY(30px);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+  will-change: opacity, filter, transform, z-index;
+}
+
+.milestone-content-layer.active-milestone {
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1) translateY(0);
+  z-index: 10;
 }
 
 .milestone-year-badge {
