@@ -1,66 +1,69 @@
 /**
- * Writing & Technical Notes Data — Vana Karthik
- * Grounded technical field notes, reflections, and upcoming essays.
+ * EMERGENCY_WRITING_FALLBACK (formerly mockWriting)
+ * 
+ * ARCHITECTURAL NOTICE:
+ * The single source of truth for all Writing & Notes articles is the blog project:
+ * blog.karthikvana.me (driven by markdown files in Blogs/src/content/posts/*.md).
+ * 
+ * This dataset serves strictly as an emergency UI safety net if the portfolio server
+ * or network is completely unavailable on cold boot. It must NEVER be treated as
+ * primary or active blog data.
  */
-export const mockWriting = {
-  sectionTitle: "Writing & Thoughts",
+export const EMERGENCY_WRITING_FALLBACK = {
+  sectionTitle: "Writing & Notes",
   index: "07",
-  lead: "Field notes, architectural retrospectives, and lessons learned from building software and solving problems.",
+  lead: "Field notes, reflections, and lessons learned from building software and solving problems.",
   articles: [
     {
-      id: "note-01",
+      id: "how-i-got-placed",
       number: "01",
-      title: "Building Real-Time Bidding Systems with Socket.IO",
-      publication: "Engineering Notes",
-      date: "Upcoming",
-      readTime: "5 min read",
-      excerpt: "Handling synchronized auction timers, managing in-memory state rollbacks, and avoiding write locks during high-traffic live bidding sessions.",
-      topics: ["WebSockets", "Socket.IO", "Real-Time", "Node.js"],
-      url: "https://github.com/Karthik7-hub/AUCTIONSYSTEM"
+      title: "I Don’t Know How, but Somehow Got Placed :)",
+      publication: "Personal",
+      date: "September 08, 2026",
+      readTime: "33 min read",
+      excerpt: "A broken sleep cycle, 20 missing resume copies, an ant crawling inside a cube, and how a day that began in total chaos ended with an offer letter.",
+      topics: ["Personal", "Reflections", "Writing"],
+      url: "https://blog.karthikvana.me/blog/how-i-got-placed",
+      slug: "how-i-got-placed"
     },
     {
-      id: "note-02",
+      id: "first-ai-interview",
       number: "02",
-      title: "Syncing MongoDB Change Streams with FAISS Vector Indexes",
-      publication: "Architecture Notes",
-      date: "Upcoming",
-      readTime: "6 min read",
-      excerpt: "How to build an event-driven synchronization bridge that reflects database document updates in semantic vector search indexes in near real-time.",
-      topics: ["FAISS", "Vector Search", "MongoDB", "FastAPI"],
-      url: "https://github.com/Karthik7-hub/ANAND_UTSAV"
+      title: "My First Interview with an AI :)",
+      publication: "Personal",
+      date: "September 07, 2026",
+      readTime: "9 min read",
+      excerpt: "If you say hello, it hears goodbye. A broken sleep cycle, an AI interviewer named Anushka, and transcribing O(n) as 'wow of new'.",
+      topics: ["Personal", "Reflections", "Writing"],
+      url: "https://blog.karthikvana.me/blog/first-ai-interview",
+      slug: "first-ai-interview"
     },
     {
-      id: "note-03",
+      id: "first-gd",
       number: "03",
-      title: "Lessons from Building an AI Exam Evaluation Pipeline",
-      publication: "AI & Systems",
-      date: "Upcoming",
-      readTime: "7 min read",
-      excerpt: "Designing multi-agent evaluation workflows with LangGraph and Pinecone RAG to score handwritten scripts with consistent rubric alignment.",
-      topics: ["LangGraph", "RAG", "Pinecone", "AI Agents"],
-      url: "https://github.com/aissaes/AISS_AES"
-    },
-    {
-      id: "note-04",
-      number: "04",
-      title: "What 350+ Algorithmic Problems Taught Me About Clean Code",
-      publication: "Reflections",
-      date: "Upcoming",
+      title: "I Didn’t Expect My First GD to Be This Fun :)",
+      publication: "Personal",
+      date: "August 29, 2026",
       readTime: "4 min read",
-      excerpt: "Why competitive programming isn't just about speed—it's about building intuition for edge cases, memory limits, and simple abstractions.",
-      topics: ["C++", "Competitive Programming", "DSA", "Problem Solving"],
-      url: "https://github.com/Karthik7-hub"
+      excerpt: "My first OA clearance, a broken pencil, accidentally choosing the neutral side, and a surprisingly fun Group Discussion.",
+      topics: ["Personal", "Reflections", "Writing"],
+      url: "https://blog.karthikvana.me/blog/first-gd",
+      slug: "first-gd"
     },
     {
-      id: "note-05",
-      number: "05",
-      title: "Building an Offline-First Local Multiplayer Arcade for Trains & Dead Zones",
-      publication: "Architecture Notes",
-      date: "Upcoming",
-      readTime: "5 min read",
-      excerpt: "How to turn nearby phones into an instant zero-cloud local arcade over Wi-Fi hotspots when traveling through internet dead zones, using host-authoritative QuickJS engines.",
-      topics: ["Flutter", "Offline-First", "WebSockets", "QuickJS", "Game Architecture"],
-      url: "https://github.com/Karthik7-hub/LanArcade"
+      id: "a-day-ill-remember-in-varanasi",
+      number: "04",
+      title: "A Day I'll Always Remember in Varanasi",
+      publication: "Personal",
+      date: "March 7, 2026",
+      readTime: "10 min read",
+      excerpt: "What was meant to be a simple day of exploring Varanasi turned into a funny, exhausting, and unforgettable comedy of errors.",
+      topics: ["Personal", "Reflections", "Writing"],
+      url: "https://blog.karthikvana.me/blog/a-day-ill-remember-in-varanasi",
+      slug: "a-day-ill-remember-in-varanasi"
     }
   ]
 };
+
+// Aliased for backward compatibility with existing imports
+export const mockWriting = EMERGENCY_WRITING_FALLBACK;

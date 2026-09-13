@@ -888,7 +888,10 @@
         renderLabTab(container);
       } else if (tab === 'writing') {
         title.textContent = 'Writing & Monograph Articles';
-        actions.innerHTML = `<button class="btn btn-primary" onclick="openCreateArticleModal()">Add Article</button>`;
+        actions.innerHTML = `
+          <button class="btn btn-secondary" onclick="syncFromBlogFeed()">Sync from Blog Feed</button>
+          <button class="btn btn-primary" onclick="openCreateArticleModal()">Add Article</button>
+        `;
         renderWritingTab(container);
       } else if (tab === 'assets') {
         title.textContent = 'ImageKit CDN Asset Vault';
@@ -1338,7 +1341,7 @@
                 </div>
                 <div class="form-group">
                   <label class="form-label">Broadsheet Lead Description</label>
-                  <input type="text" id="sec_writing_lead" class="form-input" value="${secs.writing?.lead || 'Notes on systems, interfaces, experiments, and things I learned while building them.'}" />
+                  <input type="text" id="sec_writing_lead" class="form-input" value="${secs.writing?.lead || 'Things I build, learn, think about, and occasionally mess up.'}" />
                 </div>
               </div>
               <div class="form-row">
@@ -2221,6 +2224,37 @@
     }
 
     // --- Tab 6: Writing ---
+    async function syncFromBlogFeed() {
+      showToast('Connecting to blog feed and synchronizing MongoDB...');
+      try {
+        const res = await apiFetch(`${API_BASE}/articles/sync-blog`, { method: 'POST' });
+        const json = await res.json();
+        if (json.success) {
+          showToast(`Synchronized ${json.count || 0} articles into MongoDB`);
+          renderWritingTab(document.getElementById('contentViewport'));
+        } else {
+          showToast(`Sync warning: ${json.error || 'Check server logs'}`, 'error');
+        }
+      } catch (err) {
+        showToast('Sync request failed: ' + err.message, 'error');
+      }
+    }
+
+    async function togglePinArticle(id) {
+      try {
+        const res = await apiFetch(`${API_BASE}/articles/${id}/pin`, { method: 'PATCH' });
+        const json = await res.json();
+        if (json.success) {
+          showToast(json.pinned ? '📌 Article pinned to top (#01 in portfolio)' : 'Article unpinned (standard order restored)');
+          renderWritingTab(document.getElementById('contentViewport'));
+        } else {
+          showToast('Failed to toggle pin', 'error');
+        }
+      } catch (err) {
+        showToast('Pin error: ' + err.message, 'error');
+      }
+    }
+
     async function renderWritingTab(container) {
       container.innerHTML = '<p>Loading articles...</p>';
       const res = await apiFetch(`${API_BASE}/articles`);
@@ -2229,20 +2263,37 @@
       currentData.articles = articles;
 
       container.innerHTML = `
+        <div style="background: rgba(28,27,24,0.04); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.85rem 1.2rem; margin-bottom: 1.2rem; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--text-primary);">ARTICLE ORDERING LOGIC</span>
+            <p style="color: var(--text-secondary); font-size: 0.82rem; margin-top: 0.2rem;">
+              Articles marked as <strong>📌 PINNED</strong> immediately appear as <strong>#01</strong> on the portfolio. Otherwise, articles follow custom position numbers or reverse-chronological blog publication date.
+            </p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="syncFromBlogFeed()">Re-sync Blog Feed</button>
+        </div>
+
         <div class="card-grid">
-          ${articles.map((a) => `
-            <div class="cms-card">
+          ${articles.map((a, idx) => `
+            <div class="cms-card" style="${a.pinned ? 'border: 2px solid #1c1b18; box-shadow: 0 8px 24px rgba(28,27,24,0.12);' : ''}">
               <div class="cms-card-header">
                 <div>
-                  <span class="cms-tag">${a.publication || 'MONOGRAPH'} · ${a.date || ''}</span>
-                  <h3 class="cms-card-title" style="margin-top: 0.4rem;">${a.title}</h3>
+                  <div style="display: flex; gap: 0.4rem; align-items: center; margin-bottom: 0.35rem;">
+                    ${a.pinned ? '<span class="cms-tag" style="background: #1c1b18; color: #ede7d5; font-weight: 700;">📌 PINNED #01</span>' : ''}
+                    <span class="cms-tag">POS #${a.order || idx + 1}</span>
+                    <span class="cms-tag">${a.publication || 'MONOGRAPH'}</span>
+                  </div>
+                  <h3 class="cms-card-title">${a.title}</h3>
+                  <p class="cms-card-subtitle">${a.date || ''} · ${a.readTime || '5 min read'}</p>
                 </div>
-                <span class="cms-tag">${a.readTime || '5 min read'}</span>
               </div>
               <p class="cms-card-body">${a.excerpt || a.abstract || ''}</p>
               <div class="cms-card-footer">
-                <span class="cms-tag">${(a.topics || a.tags || []).join(', ')}</span>
+                <span class="cms-tag">${(a.topics || a.tags || []).slice(0, 3).join(', ')}</span>
                 <div style="display: flex; gap: 0.45rem;">
+                  <button class="btn ${a.pinned ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="togglePinArticle('${a._id}')">
+                    ${a.pinned ? 'Unpin' : '📌 Pin to Top'}
+                  </button>
                   <button class="btn btn-secondary btn-sm" onclick="openEditArticleModal('${a._id}')">Edit</button>
                   <button class="btn btn-danger btn-sm" onclick="deleteArticle('${a._id}')">Delete</button>
                 </div>
@@ -2262,17 +2313,30 @@
           </div>
           <div class="form-group">
             <label class="form-label">Publication / Venue</label>
-            <input type="text" id="m_art_pub" class="form-input" placeholder="Engineering Monograph" required />
+            <input type="text" id="m_art_pub" class="form-input" placeholder="Personal / Engineering Notes" required />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Date (e.g. FEB 2026)</label>
+            <label class="form-label">Date (e.g. September 08, 2026)</label>
             <input type="text" id="m_art_date" class="form-input" required />
           </div>
           <div class="form-group">
             <label class="form-label">Read Time</label>
             <input type="text" id="m_art_read" class="form-input" placeholder="5 min read" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Order Position Number (1, 2, 3...)</label>
+            <input type="number" id="m_art_order" class="form-input" value="1" min="1" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pin to Top (#01 Feature)</label>
+            <select id="m_art_pinned" class="form-select">
+              <option value="false">Standard (Follow Order / Date)</option>
+              <option value="true">📌 Pinned to Top (#01)</option>
+            </select>
           </div>
         </div>
         <div class="form-group">
@@ -2281,11 +2345,11 @@
         </div>
         <div class="form-group">
           <label class="form-label">Topics / Tags (comma-separated)</label>
-          <input type="text" id="m_art_topics" class="form-input" placeholder="C++, Architecture, Concurrency" />
+          <input type="text" id="m_art_topics" class="form-input" placeholder="Career, AI, Systems" />
         </div>
         <div class="form-group">
-          <label class="form-label">External Article URL (Medium / Substack)</label>
-          <input type="text" id="m_art_url" class="form-input" />
+          <label class="form-label">Canonical Article URL</label>
+          <input type="text" id="m_art_url" class="form-input" placeholder="https://blog.karthikvana.me/blog/..." />
         </div>
       `, async () => {
         const payload = {
@@ -2293,6 +2357,8 @@
           publication: document.getElementById('m_art_pub').value,
           date: document.getElementById('m_art_date').value,
           readTime: document.getElementById('m_art_read').value,
+          order: Number(document.getElementById('m_art_order').value) || 1,
+          pinned: document.getElementById('m_art_pinned').value === 'true',
           excerpt: document.getElementById('m_art_excerpt').value,
           topics: document.getElementById('m_art_topics').value.split(',').map(s => s.trim()).filter(Boolean),
           url: document.getElementById('m_art_url').value
@@ -2327,12 +2393,25 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Date (e.g. FEB 2026)</label>
+            <label class="form-label">Date (e.g. September 08, 2026)</label>
             <input type="text" id="m_art_date" class="form-input" value="${a.date || ''}" required />
           </div>
           <div class="form-group">
             <label class="form-label">Read Time</label>
             <input type="text" id="m_art_read" class="form-input" value="${a.readTime || ''}" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Order Position Number (1, 2, 3...)</label>
+            <input type="number" id="m_art_order" class="form-input" value="${a.order ?? 1}" min="1" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pin to Top (#01 Feature)</label>
+            <select id="m_art_pinned" class="form-select">
+              <option value="false" ${!a.pinned ? 'selected' : ''}>Standard (Follow Order / Date)</option>
+              <option value="true" ${a.pinned ? 'selected' : ''}>📌 Pinned to Top (#01)</option>
+            </select>
           </div>
         </div>
         <div class="form-group">
@@ -2344,7 +2423,7 @@
           <input type="text" id="m_art_topics" class="form-input" value="${(a.topics || a.tags || []).join(', ')}" />
         </div>
         <div class="form-group">
-          <label class="form-label">External Article URL (Medium / Substack)</label>
+          <label class="form-label">Canonical Article URL</label>
           <input type="text" id="m_art_url" class="form-input" value="${a.url || ''}" />
         </div>
       `, async () => {
@@ -2353,6 +2432,8 @@
           publication: document.getElementById('m_art_pub').value,
           date: document.getElementById('m_art_date').value,
           readTime: document.getElementById('m_art_read').value,
+          order: Number(document.getElementById('m_art_order').value) || 1,
+          pinned: document.getElementById('m_art_pinned').value === 'true',
           excerpt: document.getElementById('m_art_excerpt').value,
           topics: document.getElementById('m_art_topics').value.split(',').map(s => s.trim()).filter(Boolean),
           url: document.getElementById('m_art_url').value
@@ -2364,7 +2445,7 @@
         });
         if (res.ok) {
           closeModal();
-          showToast('Article updated');
+          showToast('Article updated & order saved');
           renderWritingTab(document.getElementById('contentViewport'));
         }
       });

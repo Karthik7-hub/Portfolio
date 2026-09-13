@@ -112,7 +112,7 @@ export const mockProfile = {
       header: "WRITING & NOTES",
       category: "LOOSE EDITORIAL SHEETS",
       title: "Writing & Notes",
-      lead: "Notes on systems, interfaces, experiments, and things I learned while building them.",
+      lead: "Things I build, learn, think about, and occasionally mess up.",
       footer: "EDITORIAL ESSAYS",
       hint: "HOVER ANY ARTICLE TO INSPECT FOLIO ↓",
       articlePrefix: "ARCHIVAL ARTICLE"

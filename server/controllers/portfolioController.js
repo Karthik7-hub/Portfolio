@@ -3,7 +3,7 @@ import { Project } from '../models/Project.js';
 import { Experience } from '../models/Experience.js';
 import { Skill } from '../models/Skill.js';
 import { Lab } from '../models/Lab.js';
-import { Article } from '../models/Article.js';
+import { blogFeedService } from '../services/blogFeedService.js';
 
 export const getFullPortfolio = async (req, res) => {
   try {
@@ -12,7 +12,7 @@ export const getFullPortfolio = async (req, res) => {
     const experienceRoles = await Experience.find({ status: 'published' }).sort({ order: 1, createdAt: 1 }).lean();
     const skills = await Skill.find({ status: 'published' }).sort({ order: 1, createdAt: 1 }).lean();
     const labVolumes = await Lab.find({ status: 'published' }).sort({ order: 1, createdAt: 1 }).lean();
-    const articles = await Article.find({ status: 'published' }).sort({ order: 1, createdAt: 1 }).lean();
+    const articles = await blogFeedService.getLatestArticles({ limit: 5 });
 
     return res.json({
       success: true,

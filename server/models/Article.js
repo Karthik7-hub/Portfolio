@@ -12,6 +12,7 @@ const ArticleSchema = new mongoose.Schema({
   topics: [{ type: String }],
   url: { type: String, default: "" },
   order: { type: Number, default: 0 },
+  pinned: { type: Boolean, default: false },
   status: { type: String, enum: ['draft', 'published'], default: 'published' }
 }, { timestamps: true });
 

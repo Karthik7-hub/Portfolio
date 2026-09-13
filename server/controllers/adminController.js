@@ -247,7 +247,7 @@ export const deleteLabAdmin = async (req, res) => {
 // --- ARTICLES / WRITING ---
 export const getArticlesAdmin = async (req, res) => {
   try {
-    const articles = await Article.find().sort({ order: 1, createdAt: -1 });
+    const articles = await Article.find().sort({ pinned: -1, order: 1, createdAt: -1 });
     res.json({ success: true, data: articles });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
@@ -262,7 +262,8 @@ export const createArticleAdmin = async (req, res) => {
       ...req.body,
       slug,
       number: String(count + 1).padStart(2, '0'),
-      order: req.body.order ?? count + 1
+      order: req.body.order !== undefined ? Number(req.body.order) : count + 1,
+      pinned: Boolean(req.body.pinned),
     });
     res.json({ success: true, data: article });
   } catch (err) {
@@ -272,8 +273,35 @@ export const createArticleAdmin = async (req, res) => {
 
 export const updateArticleAdmin = async (req, res) => {
   try {
-    const article = await Article.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const updateData = { ...req.body };
+    if (updateData.order !== undefined) updateData.order = Number(updateData.order);
+    if (updateData.pinned !== undefined) updateData.pinned = Boolean(updateData.pinned);
+
+    const article = await Article.findByIdAndUpdate(req.params.id, updateData, { new: true });
+    
+    // Invalidate public feed cache
+    const { blogFeedService } = await import('../services/blogFeedService.js');
+    blogFeedService.cachedArticles = null;
+
     res.json({ success: true, data: article });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+};
+
+export const togglePinArticleAdmin = async (req, res) => {
+  try {
+    const article = await Article.findById(req.params.id);
+    if (!article) return res.status(404).json({ success: false, error: 'Article not found' });
+
+    article.pinned = !article.pinned;
+    await article.save();
+
+    // Invalidate public feed cache so portfolio updates immediately
+    const { blogFeedService } = await import('../services/blogFeedService.js');
+    blogFeedService.cachedArticles = null;
+
+    res.json({ success: true, pinned: article.pinned, data: article });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }
@@ -282,11 +310,26 @@ export const updateArticleAdmin = async (req, res) => {
 export const deleteArticleAdmin = async (req, res) => {
   try {
     await Article.findByIdAndDelete(req.params.id);
+    const { blogFeedService } = await import('../services/blogFeedService.js');
+    blogFeedService.cachedArticles = null;
     res.json({ success: true });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }
 };
+
+export const syncBlogFeedAdmin = async (req, res) => {
+  try {
+    const { blogFeedService } = await import('../services/blogFeedService.js');
+    blogFeedService.cachedArticles = null;
+    blogFeedService.lastFetched = 0;
+    const articles = await blogFeedService.getLatestArticles({ limit: 10 });
+    res.json({ success: true, count: articles.length, data: articles });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+};
+
 
 // --- ASSETS ---
 export const getAssetsAdmin = async (req, res) => {

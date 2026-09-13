@@ -1828,6 +1828,8 @@
   font-weight: 700;
   color: var(--color-text-primary);
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .slip-meta-caption {
@@ -1841,7 +1843,37 @@
   font-size: 0.72rem;
   color: var(--color-text-secondary);
   text-transform: uppercase;
+  white-space: nowrap;
 }
+
+.writing-view-all-wrap {
+  margin-top: 0.6rem;
+  display: flex;
+  align-items: center;
+}
+
+.writing-view-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.writing-view-all-link:hover {
+  color: var(--color-text-primary);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateX(3px);
+}
+
 
 /* Right Column: Physical Bone Paper Reading Folio Sheet */
 .writing-folio-dock {

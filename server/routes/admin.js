@@ -48,9 +48,12 @@ router.delete('/lab/:id', adminCtrl.deleteLabAdmin);
 
 // Writing
 router.get('/articles', adminCtrl.getArticlesAdmin);
+router.post('/articles/sync-blog', adminCtrl.syncBlogFeedAdmin);
+router.patch('/articles/:id/pin', adminCtrl.togglePinArticleAdmin);
 router.post('/articles', adminCtrl.createArticleAdmin);
 router.put('/articles/:id', adminCtrl.updateArticleAdmin);
 router.delete('/articles/:id', adminCtrl.deleteArticleAdmin);
+
 
 // Assets & ImageKit
 router.get('/assets', adminCtrl.getAssetsAdmin);

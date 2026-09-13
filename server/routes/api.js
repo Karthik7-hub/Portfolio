@@ -5,7 +5,7 @@ import { Project } from '../models/Project.js';
 import { Experience } from '../models/Experience.js';
 import { Skill } from '../models/Skill.js';
 import { Lab } from '../models/Lab.js';
-import { Article } from '../models/Article.js';
+import { blogFeedService } from '../services/blogFeedService.js';
 
 const router = express.Router();
 
@@ -60,7 +60,7 @@ router.get('/lab', async (req, res) => {
 
 router.get('/writing', async (req, res) => {
   try {
-    const articles = await Article.find({ status: 'published' }).sort({ order: 1 }).lean();
+    const articles = await blogFeedService.getLatestArticles({ limit: 5 });
     res.json({ success: true, data: articles });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
